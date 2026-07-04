@@ -1,0 +1,483 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="ReporteDocumento" language="java" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="56f7bc8e-0b74-45f4-b04a-9751844789c3">
+	<property name="ireport.zoom" value="1.5"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" forPrompting="false" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="codigoTributarioEmisor" class="java.lang.String"/>
+	<parameter name="codigoTipoDocumento" class="java.lang.String"/>
+	<parameter name="numeroDocumento" class="java.lang.String"/>
+	<parameter name="razonSocialEmisor" class="java.lang.String"/>
+	<parameter name="direccionEmisor" class="java.lang.String"/>
+	<parameter name="datosCabecera" class="java.util.Collection"/>
+	<parameter name="montoTotalLetras" class="java.lang.String"/>
+	<parameter name="importes" class="java.util.Collection"/>
+	<parameter name="observacionSUNAT" class="java.lang.String"/>
+	<parameter name="porcentajePercepcion" class="java.math.BigDecimal"/>
+	<parameter name="montoPercepcion" class="java.math.BigDecimal"/>
+	<parameter name="baseImponiblePercepcion" class="java.math.BigDecimal"/>
+	<parameter name="totalPercepcion" class="java.math.BigDecimal"/>
+	<parameter name="porcentajeDetraccion" class="java.math.BigDecimal"/>
+	<parameter name="montoDetraccion" class="java.math.BigDecimal"/>
+	<parameter name="montoDetraccionReferencial" class="java.math.BigDecimal"/>
+	<parameter name="descripcionDetraccion" class="java.lang.String"/>
+	<parameter name="totalAnticipo" class="java.math.BigDecimal"/>
+	<parameter name="direccionPuntoPartida" class="java.lang.String"/>
+	<parameter name="direccionPuntoLlegada" class="java.lang.String"/>
+	<parameter name="modalidadTraslado" class="java.lang.String"/>
+	<parameter name="camposAdicionales" class="java.util.Collection"/>
+	<parameter name="leyendas" class="java.util.Collection"/>
+	<parameter name="numeroResolucion" class="java.lang.String"/>
+	<parameter name="rutaCodigoBarras" class="java.lang.String"/>
+	<parameter name="traduccionIngles" class="java.lang.String"/>
+	<parameter name="porcentajeIGV" class="java.lang.String"/>
+	<parameter name="peso" class="java.lang.String"/>
+	<parameter name="datosTrasladoBienes" class="java.util.Collection"/>
+	<parameter name="listaAnticiposPDF" class="java.util.Collection"/>
+	<parameter name="codigoTipoMoneda" class="java.lang.String"/>
+	<parameter name="codigoBarras_qr" class="java.lang.String"/>
+	<parameter name="codigo_Detraccion" class="java.lang.String"/>
+	<parameter name="numeroCuentaBancoNacionDetraccion" class="java.lang.String"/>
+	<parameter name="motivoTraslado" class="java.lang.String"/>
+	<parameter name="fechaInicioTraslado" class="java.lang.String"/>
+	<parameter name="fechaEmision" class="java.lang.String"/>
+	<parameter name="telefono" class="java.lang.String"/>
+	<parameter name="fax" class="java.lang.String"/>
+	<parameter name="adicional1" class="java.lang.String"/>
+	<parameter name="direccionCliente" class="java.lang.String"/>
+	<parameter name="codigoTributarioCliente" class="java.lang.String"/>
+	<parameter name="razonSocialCliente" class="java.lang.String"/>
+	<parameter name="adicional2" class="java.lang.String"/>
+	<parameter name="vendedor" class="java.lang.String"/>
+	<parameter name="zona" class="java.lang.String"/>
+	<parameter name="pedido" class="java.lang.String"/>
+	<parameter name="adicional3" class="java.lang.String"/>
+	<parameter name="ordenCompra" class="java.lang.String"/>
+	<parameter name="adicional4" class="java.lang.String"/>
+	<parameter name="fechaVencimiento" class="java.lang.String"/>
+	<parameter name="incoterm" class="java.lang.String"/>
+	<parameter name="operacionGravada" class="java.lang.String"/>
+	<parameter name="operacionInafecta" class="java.lang.String"/>
+	<parameter name="operacionExonerada" class="java.lang.String"/>
+	<parameter name="operacionGratuita" class="java.lang.String"/>
+	<parameter name="importeIGV" class="java.lang.String"/>
+	<parameter name="totalPagar" class="java.lang.String"/>
+	<parameter name="adicional5" class="java.lang.String"/>
+	<parameter name="tipoMoneda" class="java.lang.String"/>
+	<parameter name="formapago" class="java.lang.String"/>
+	<parameter name="pagoNegociable" class="java.lang.String"/>
+	<parameter name="formaPagoNegociable" class="java.lang.Integer"/>
+	<parameter name="negociable" class="java.util.List"/>
+	<parameter name="adicionalesCabecera" class="java.util.Map"/>
+	<parameter name="qrImage" class="java.io.InputStream"/>
+	<parameter name="direccionTemporalEmisor" class="java.lang.String"/>
+	<parameter name="distritoEmisor" class="java.lang.String"/>
+	<parameter name="provinciaEmisor" class="java.lang.String"/>
+	<parameter name="departamentoEmisor" class="java.lang.String"/>
+	<parameter name="urbanizacionEmisor" class="java.lang.String"/>
+	<parameter name="importeOpGravada" class="java.math.BigDecimal"/>
+	<parameter name="importeInafecto" class="java.math.BigDecimal"/>
+	<parameter name="importeExonerado" class="java.math.BigDecimal"/>
+	<parameter name="importeGratuito" class="java.math.BigDecimal"/>
+	<parameter name="total" class="java.math.BigDecimal"/>
+	<field name="codigoProducto" class="java.lang.String"/>
+	<field name="descripcionProducto" class="java.lang.String"/>
+	<field name="codigoUnidadMedidaSunat" class="java.lang.String"/>
+	<field name="codigoUnidadMedidaComercial" class="java.lang.String"/>
+	<field name="cantidad" class="java.math.BigDecimal"/>
+	<field name="valorUnitario" class="java.math.BigDecimal"/>
+	<field name="precioUnitario" class="java.math.BigDecimal"/>
+	<field name="descuento" class="java.math.BigDecimal"/>
+	<field name="valorVenta" class="java.math.BigDecimal"/>
+	<field name="petraCodigo" class="java.lang.String"/>
+	<field name="impuestoIgv" class="java.math.BigDecimal"/>
+	<field name="petraIsc" class="java.lang.String"/>
+	<variable name="formatoCantidad" class="java.text.DecimalFormat">
+		<expression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></expression>
+	</variable>
+	<variable name="formatoValorUnitario" class="java.text.DecimalFormat">
+		<expression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></expression>
+	</variable>
+	<variable name="formatoPrecioUnitario" class="java.text.DecimalFormat">
+		<expression><![CDATA[new java.text.DecimalFormat("#,###,##0.00###########",new DecimalFormatSymbols(Locale.US))]]></expression>
+	</variable>
+	<variable name="formatoDescuento" class="java.text.DecimalFormat">
+		<expression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></expression>
+	</variable>
+	<variable name="formatoValorVenta" class="java.text.DecimalFormat">
+		<expression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></expression>
+	</variable>
+	<title height="111" splitType="Immediate">
+		<element kind="image" uuid="df1887bb-775c-43f3-90da-d0fc8bfe48a6" x="0" y="39" width="118" height="60" onErrorType="Blank">
+			<expression><![CDATA[$P{logo}]]></expression>
+		</element>
+		<element kind="subreport" uuid="52826bc3-43c0-4f3b-bf41-f7ab4ccc7ebc" x="381" y="27" width="174" height="72">
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoIdentificacion.jasper"]]></expression>
+			<parameter name="SUBREPORT_DIR">
+				<expression><![CDATA[$P{SUBREPORT_DIR}]]></expression>
+			</parameter>
+			<parameter name="numeroDocumento">
+				<expression><![CDATA[$P{numeroDocumento}]]></expression>
+			</parameter>
+			<parameter name="codigoTributarioEmisor">
+				<expression><![CDATA[$P{codigoTributarioEmisor}]]></expression>
+			</parameter>
+			<parameter name="traduccionIngles">
+				<expression><![CDATA[$P{traduccionIngles}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+		</element>
+		<element kind="frame" uuid="05bd4b3e-453e-4770-80ad-15a2a9d8c15c" x="122" y="15" width="253" height="96">
+			<element kind="line" uuid="09dc7e93-371b-4f14-9cd5-e47ec2a509b0" x="0" y="0" width="1" height="95"/>
+			<element kind="staticText" uuid="23e4fddc-dac1-40e6-8ea1-c59f5eac8d0b" x="4" y="0" width="70" height="12" fontSize="7.0" pdfFontName="Helvetica-Bold">
+				<text><![CDATA[FACTURA N°:]]></text>
+			</element>
+			<element kind="staticText" uuid="a8790de9-61df-4bee-b7d4-df90694b4fd8" x="4" y="12" width="70" height="12" fontSize="7.0" pdfFontName="Helvetica-Bold">
+				<text><![CDATA[FECHA EMISIÓN:]]></text>
+			</element>
+			<element kind="textField" uuid="768b8b9a-f6a5-4064-a84a-3817c72f7fa5" x="74" y="36" width="179" height="24" fontName="Arial Narrow" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true">
+				<expression><![CDATA[($P{direccionTemporalEmisor} == null ? "" : $P{direccionTemporalEmisor}) +
+($P{urbanizacionEmisor} == null || $P{urbanizacionEmisor}.trim().isEmpty()
+    ? ""
+    : " - " + $P{urbanizacionEmisor}) +
+($P{distritoEmisor} == null || $P{distritoEmisor}.trim().isEmpty()
+    ? ""
+    : " - " + $P{distritoEmisor}) +
+($P{provinciaEmisor} == null || $P{provinciaEmisor}.trim().isEmpty()
+    ? ""
+    : " - " + $P{provinciaEmisor}) +
+($P{departamentoEmisor} == null || $P{departamentoEmisor}.trim().isEmpty()
+    ? ""
+    : " - " + $P{departamentoEmisor})]]></expression>
+			</element>
+			<element kind="staticText" uuid="eceea352-9af9-44d3-8c20-5af6aefbae9f" x="4" y="24" width="70" height="12" fontSize="7.0" pdfFontName="Helvetica-Bold">
+				<text><![CDATA[EMISOR:]]></text>
+			</element>
+			<element kind="textField" uuid="785a5637-e9ba-40f1-9f0b-f084970c242c" x="74" y="24" width="179" height="12" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" bold="false">
+				<expression><![CDATA[$P{razonSocialEmisor}]]></expression>
+			</element>
+			<element kind="staticText" uuid="77d3924b-4541-48a6-a354-1a59f1071b48" x="4" y="36" width="70" height="12" fontSize="7.0" pdfFontName="Helvetica-Bold">
+				<text><![CDATA[DIRECCIÓN:]]></text>
+			</element>
+			<element kind="staticText" uuid="4403a4cc-38a0-4985-8a1a-31c4f6ff77d8" x="4" y="60" width="70" height="12" fontSize="7.0" pdfFontName="Helvetica-Bold" vTextAlign="Middle">
+				<text><![CDATA[TELÉFONO:]]></text>
+			</element>
+			<element kind="staticText" uuid="f677f5b9-ff2f-4234-b69f-2ceae1bd7f82" x="4" y="72" width="70" height="12" fontSize="7.0" pdfFontName="Helvetica-Bold" vTextAlign="Middle">
+				<text><![CDATA[FAX:]]></text>
+			</element>
+			<element kind="staticText" uuid="52b26ae5-acd7-4e89-ab41-6bd4bbdb0d4b" x="4" y="84" width="70" height="12" fontSize="7.0" pdfFontName="Helvetica-Bold" vTextAlign="Middle">
+				<text><![CDATA[TIPO OPERACIÓN:]]></text>
+			</element>
+			<element kind="textField" uuid="6dab23ae-a060-4eba-8bb7-87c93f2990e6" x="74" y="0" width="179" height="12" fontSize="7.0" blankWhenNull="true">
+				<expression><![CDATA[$P{numeroDocumento}]]></expression>
+			</element>
+			<element kind="textField" uuid="a3747d79-6f8c-4104-bafd-38fb0d0218d4" x="74" y="12" width="179" height="12" fontSize="7.0" blankWhenNull="true">
+				<expression><![CDATA[$P{fechaEmision}]]></expression>
+			</element>
+			<element kind="textField" uuid="de341398-77fe-4c49-884e-95ca907d85f9" x="74" y="60" width="179" height="12" fontSize="7.0" blankWhenNull="true" vTextAlign="Middle">
+				<expression><![CDATA[$P{adicionalesCabecera}.get("9210")]]></expression>
+			</element>
+			<element kind="textField" uuid="b7075f68-ebdf-4c2a-9753-9b26787f2eff" x="74" y="72" width="179" height="12" fontSize="7.0" blankWhenNull="true" vTextAlign="Middle">
+				<expression><![CDATA[$P{adicionalesCabecera}.get("9116")]]></expression>
+			</element>
+			<element kind="textField" uuid="bee4f010-9c63-448b-99bb-da0facce20d5" x="74" y="84" width="179" height="12" fontSize="7.0" blankWhenNull="true" vTextAlign="Middle">
+				<expression><![CDATA[$P{adicionalesCabecera}.get("8012")]]></expression>
+			</element>
+		</element>
+	</title>
+	<pageHeader height="45" splitType="Stretch">
+		<element kind="subreport" uuid="52826bc3-43c0-4f3b-bf41-f7ab4ccc7ebc" x="0" y="0" width="555" height="45" removeLineWhenBlank="true">
+			<printWhenExpression><![CDATA[$V{PAGE_NUMBER}==1?true:false]]></printWhenExpression>
+			<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{datosCabecera})]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoCabecera.jasper"]]></expression>
+			<parameter name="vendedor">
+				<expression><![CDATA[$P{vendedor}]]></expression>
+			</parameter>
+			<parameter name="adicional4">
+				<expression><![CDATA[$P{adicional4}]]></expression>
+			</parameter>
+			<parameter name="fechaVencimiento">
+				<expression><![CDATA[$P{fechaVencimiento}]]></expression>
+			</parameter>
+			<parameter name="adicional5">
+				<expression><![CDATA[$P{adicional5}]]></expression>
+			</parameter>
+			<parameter name="adicional2">
+				<expression><![CDATA[$P{adicional2}]]></expression>
+			</parameter>
+			<parameter name="adicional3">
+				<expression><![CDATA[$P{adicional3}]]></expression>
+			</parameter>
+			<parameter name="razonSocialCliente">
+				<expression><![CDATA[$P{razonSocialCliente}]]></expression>
+			</parameter>
+			<parameter name="ordenCompra">
+				<expression><![CDATA[$P{ordenCompra}]]></expression>
+			</parameter>
+			<parameter name="codigoTributarioCliente">
+				<expression><![CDATA[$P{codigoTributarioCliente}]]></expression>
+			</parameter>
+			<parameter name="formapago">
+				<expression><![CDATA[$P{formapago}]]></expression>
+			</parameter>
+			<parameter name="pagoNegociable">
+				<expression><![CDATA[$P{pagoNegociable}]]></expression>
+			</parameter>
+			<parameter name="direccionCliente">
+				<expression><![CDATA[$P{direccionCliente}]]></expression>
+			</parameter>
+			<parameter name="incoterm">
+				<expression><![CDATA[$P{incoterm}]]></expression>
+			</parameter>
+			<parameter name="pedido">
+				<expression><![CDATA[$P{pedido}]]></expression>
+			</parameter>
+			<parameter name="zona">
+				<expression><![CDATA[$P{zona}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+			<parameter name="adicionalesCabecera">
+				<expression><![CDATA[$P{adicionalesCabecera}]]></expression>
+			</parameter>
+		</element>
+	</pageHeader>
+	<detail>
+		<band height="13" splitType="Prevent">
+			<element kind="textField" uuid="29efd063-12ea-44c3-80a6-8f03ff4725ff" stretchType="ElementGroupHeight" x="0" y="0" width="20" height="13" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" printWhenDetailOverflows="true" hTextAlign="Center" vTextAlign="Top">
+				<expression><![CDATA[$V{REPORT_COUNT}]]></expression>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="8056e1ed-8e71-43bc-a4e6-61c2f7b1feb8" positionType="Float" stretchType="ElementGroupHeight" x="127" y="0" width="179" height="13" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" printWhenDetailOverflows="true" bold="false" vTextAlign="Top">
+				<paragraph leftIndent="1"/>
+				<expression><![CDATA[$F{descripcionProducto}]]></expression>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="023ed52a-e7f0-470d-95cd-5b99359ba982" stretchType="ElementGroupHeight" x="495" y="0" width="60" height="13" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" printWhenDetailOverflows="true" hTextAlign="Right" vTextAlign="Top">
+				<paragraph rightIndent="1"/>
+				<expression><![CDATA[$V{formatoValorVenta}.format($F{valorVenta}.doubleValue())]]></expression>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="9e58768d-8c18-49ea-b8a0-88ccf72b2793" stretchType="ElementGroupHeight" x="20" y="0" width="35" height="13" fontSize="7.0" blankWhenNull="true" hTextAlign="Center">
+				<expression><![CDATA[$F{codigoProducto}]]></expression>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="09f6d9b6-1c03-4fea-b3d2-197741aed725" stretchType="ElementGroupHeight" x="55" y="0" width="45" height="13" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" printWhenDetailOverflows="true" hTextAlign="Right" vTextAlign="Top">
+				<paragraph rightIndent="1"/>
+				<expression><![CDATA[$V{formatoCantidad}.format($F{cantidad}.doubleValue())]]></expression>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="b9b5f350-b4ca-445c-b49d-70e5a7a122ec" stretchType="ElementGroupHeight" x="100" y="0" width="27" height="13" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" printWhenDetailOverflows="true" hTextAlign="Center" vTextAlign="Top">
+				<expression><![CDATA[$F{codigoUnidadMedidaComercial} == null || $F{codigoUnidadMedidaComercial}.trim().equals("")?$F{codigoUnidadMedidaSunat}:$F{codigoUnidadMedidaComercial}]]></expression>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="706dc800-fde2-48e5-bde9-968ccd036b27" stretchType="ElementGroupHeight" x="306" y="0" width="48" height="13" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" printWhenDetailOverflows="true" hTextAlign="Right" vTextAlign="Top">
+				<paragraph rightIndent="1"/>
+				<expression><![CDATA[$V{formatoPrecioUnitario}.format($F{precioUnitario}.doubleValue())]]></expression>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="0af5aae2-f5c1-4c97-9e90-68f20f79d6dd" stretchType="ElementGroupHeight" x="354" y="0" width="53" height="13" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" printWhenDetailOverflows="true" hTextAlign="Right" vTextAlign="Top">
+				<paragraph rightIndent="1"/>
+				<expression><![CDATA[$V{formatoValorUnitario}.format($F{valorUnitario}.doubleValue())]]></expression>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="d4530c11-07f8-4da0-a6cf-b90f2cb5248f" stretchType="ElementGroupHeight" x="407" y="0" width="43" height="13" fontSize="7.0" blankWhenNull="true" hTextAlign="Right" vTextAlign="Top">
+				<paragraph rightIndent="1"/>
+				<expression><![CDATA[$F{impuestoIgv}]]></expression>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="c4aa1140-341f-494e-8046-2e121b0c69e1" stretchType="ElementGroupHeight" x="450" y="0" width="45" height="13" fontSize="7.0" blankWhenNull="true" hTextAlign="Right" vTextAlign="Top">
+				<paragraph rightIndent="1"/>
+				<expression><![CDATA[$F{petraIsc}]]></expression>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+			</element>
+		</band>
+	</detail>
+	<summary height="68" splitType="Immediate">
+		<element kind="subreport" uuid="b627f231-88d3-4dd8-9682-7485ccc3205b" positionType="Float" stretchType="ContainerHeight" x="0" y="0" width="555" height="68">
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoResumen.jasper"]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<parameter name="importeIGV">
+				<expression><![CDATA[$P{importeIGV}]]></expression>
+			</parameter>
+			<parameter name="montoDetraccion">
+				<expression><![CDATA[$P{montoDetraccion}]]></expression>
+			</parameter>
+			<parameter name="totalPercepcion">
+				<expression><![CDATA[$P{totalPercepcion}]]></expression>
+			</parameter>
+			<parameter name="totalAnticipo">
+				<expression><![CDATA[$P{totalAnticipo}]]></expression>
+			</parameter>
+			<parameter name="porcentajeIGV">
+				<expression><![CDATA[$P{porcentajeIGV}]]></expression>
+			</parameter>
+			<parameter name="descripcionDetraccion">
+				<expression><![CDATA[$P{descripcionDetraccion}]]></expression>
+			</parameter>
+			<parameter name="montoDetraccionReferencial">
+				<expression><![CDATA[$P{montoDetraccionReferencial}]]></expression>
+			</parameter>
+			<parameter name="montoTotalLetras">
+				<expression><![CDATA[$P{montoTotalLetras}]]></expression>
+			</parameter>
+			<parameter name="modalidadTraslado">
+				<expression><![CDATA[$P{modalidadTraslado}]]></expression>
+			</parameter>
+			<parameter name="codigo_Detraccion">
+				<expression><![CDATA[$P{codigo_Detraccion}]]></expression>
+			</parameter>
+			<parameter name="codigoBarras_qr">
+				<expression><![CDATA[$P{codigoBarras_qr}]]></expression>
+			</parameter>
+			<parameter name="datosTrasladoBienes">
+				<expression><![CDATA[$P{datosTrasladoBienes}]]></expression>
+			</parameter>
+			<parameter name="importes">
+				<expression><![CDATA[$P{importes}]]></expression>
+			</parameter>
+			<parameter name="traduccionIngles">
+				<expression><![CDATA[$P{traduccionIngles}]]></expression>
+			</parameter>
+			<parameter name="porcentajePercepcion">
+				<expression><![CDATA[$P{porcentajePercepcion}]]></expression>
+			</parameter>
+			<parameter name="formaPagoNegociable">
+				<expression><![CDATA[$P{formaPagoNegociable}]]></expression>
+			</parameter>
+			<parameter name="negociable">
+				<expression><![CDATA[$P{negociable}]]></expression>
+			</parameter>
+			<parameter name="motivoTraslado">
+				<expression><![CDATA[$P{motivoTraslado}]]></expression>
+			</parameter>
+			<parameter name="operacionGratuita">
+				<expression><![CDATA[$P{operacionGratuita}]]></expression>
+			</parameter>
+			<parameter name="observacionSUNAT">
+				<expression><![CDATA[$P{observacionSUNAT}]]></expression>
+			</parameter>
+			<parameter name="operacionInafecta">
+				<expression><![CDATA[$P{operacionInafecta}]]></expression>
+			</parameter>
+			<parameter name="montoPercepcion">
+				<expression><![CDATA[$P{montoPercepcion}]]></expression>
+			</parameter>
+			<parameter name="leyendas">
+				<expression><![CDATA[$P{leyendas}]]></expression>
+			</parameter>
+			<parameter name="rutaCodigoBarras">
+				<expression><![CDATA[$P{rutaCodigoBarras}]]></expression>
+			</parameter>
+			<parameter name="direccionPuntoPartida">
+				<expression><![CDATA[$P{direccionPuntoPartida}]]></expression>
+			</parameter>
+			<parameter name="porcentajeDetraccion">
+				<expression><![CDATA[$P{porcentajeDetraccion}]]></expression>
+			</parameter>
+			<parameter name="operacionExonerada">
+				<expression><![CDATA[$P{operacionExonerada}]]></expression>
+			</parameter>
+			<parameter name="baseImponiblePercepcion">
+				<expression><![CDATA[$P{baseImponiblePercepcion}]]></expression>
+			</parameter>
+			<parameter name="numeroCuentaBancoNacionDetraccion">
+				<expression><![CDATA[$P{numeroCuentaBancoNacionDetraccion}]]></expression>
+			</parameter>
+			<parameter name="peso">
+				<expression><![CDATA[$P{peso}]]></expression>
+			</parameter>
+			<parameter name="SUBREPORT_DIR">
+				<expression><![CDATA[$P{SUBREPORT_DIR}]]></expression>
+			</parameter>
+			<parameter name="numeroResolucion">
+				<expression><![CDATA[$P{numeroResolucion}]]></expression>
+			</parameter>
+			<parameter name="camposAdicionales">
+				<expression><![CDATA[$P{camposAdicionales}]]></expression>
+			</parameter>
+			<parameter name="totalPagar">
+				<expression><![CDATA[$P{totalPagar}]]></expression>
+			</parameter>
+			<parameter name="fechaInicioTraslado">
+				<expression><![CDATA[$P{fechaInicioTraslado}]]></expression>
+			</parameter>
+			<parameter name="listaAnticiposPDF">
+				<expression><![CDATA[$P{listaAnticiposPDF}]]></expression>
+			</parameter>
+			<parameter name="operacionGravada">
+				<expression><![CDATA[$P{operacionGravada}]]></expression>
+			</parameter>
+			<parameter name="direccionPuntoLlegada">
+				<expression><![CDATA[$P{direccionPuntoLlegada}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+			<parameter name="codigoTipoMoneda">
+				<expression><![CDATA[$P{codigoTipoMoneda}]]></expression>
+			</parameter>
+			<parameter name="qrImage">
+				<expression><![CDATA[$P{qrImage}]]></expression>
+			</parameter>
+			<parameter name="adicionalesCabecera">
+				<expression><![CDATA[$P{adicionalesCabecera}]]></expression>
+			</parameter>
+			<parameter name="importeOpGravada">
+				<expression><![CDATA[$P{importeOpGravada}]]></expression>
+			</parameter>
+			<parameter name="importeInafecto">
+				<expression><![CDATA[$P{importeInafecto}]]></expression>
+			</parameter>
+			<parameter name="importeExonerado">
+				<expression><![CDATA[$P{importeExonerado}]]></expression>
+			</parameter>
+			<parameter name="importeGratuito">
+				<expression><![CDATA[$P{importeGratuito}]]></expression>
+			</parameter>
+			<parameter name="total">
+				<expression><![CDATA[$P{total}]]></expression>
+			</parameter>
+		</element>
+	</summary>
+</jasperReport>

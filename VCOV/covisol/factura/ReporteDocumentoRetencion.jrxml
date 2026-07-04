@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoRetencion" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3c7396d5-f86d-45d8-bee9-192715e552c8">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="importeRetencion" class="java.math.BigDecimal"/>
+	<parameter name="porcentajeRetencion" class="java.math.BigDecimal"/>
+	<parameter name="importeOpeRetencion" class="java.math.BigDecimal"/>
+	<variable name="formatoPorcentajeRetencion" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<variable name="formatoMontoRetencion" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<summary>
+		<band height="32" splitType="Stretch">
+			<rectangle>
+				<reportElement uuid="337254ff-a5f4-446d-b1a6-bb1ae7d04dd8" isPrintRepeatedValues="false" mode="Transparent" x="0" y="11" width="555" height="19" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="false">
+				<reportElement uuid="decd085d-6304-41b6-95b7-2177d85b947b" isPrintRepeatedValues="false" x="196" y="15" width="46" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement textAlignment="Justified">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoPorcentajeRetencion}.format( (($P{porcentajeRetencion}.compareTo(new java.math.BigDecimal("1")))==-1?
+ ($P{porcentajeRetencion}.multiply( new java.math.BigDecimal("100") ) )
+:$P{porcentajeRetencion}))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement uuid="0319eef6-6628-4e83-812a-0e04e89abc63" isPrintRepeatedValues="false" x="71" y="15" width="53" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement textAlignment="Justified">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoMontoRetencion}.format($P{importeOpeRetencion}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="1bd73f4d-344b-4da8-9ba7-350325be12a4" x="0" y="0" width="124" height="11"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Retención]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f374ad73-a9cd-4718-b4a5-7d2f5935bc07" x="265" y="15" width="69" height="13"/>
+				<textElement>
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Monto Retención:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="false">
+				<reportElement uuid="decd085d-6304-41b6-95b7-2177d85b947b" isPrintRepeatedValues="false" x="334" y="15" width="73" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement textAlignment="Justified">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoMontoRetencion}.format($P{importeRetencion}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="f374ad73-a9cd-4718-b4a5-7d2f5935bc07" x="3" y="15" width="68" height="13"/>
+				<textElement>
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Importe Operación:]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="722f71d3-5320-4e28-90e3-499f3ca1181c" x="146" y="15" width="50" height="13"/>
+				<textElement>
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["% " + "Retención:"]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

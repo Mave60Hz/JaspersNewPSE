@@ -1,0 +1,237 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="ReporteDocumentoImportesITB" language="groovy" pageWidth="290" pageHeight="802" columnWidth="290" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="9a6e9b6d-5959-4bc2-bb01-4b10bf83eb22">
+	<property name="ireport.zoom" value="2.9282000000000012"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="operacionExonerada" class="java.lang.String"/>
+	<parameter name="operacionGratuita" class="java.lang.String"/>
+	<parameter name="operacionInafecta" class="java.lang.String"/>
+	<parameter name="importeIGV" class="java.lang.String"/>
+	<parameter name="totalPagar" class="java.lang.String"/>
+	<parameter name="operacionGravada" class="java.lang.String"/>
+	<parameter name="adicional7" class="java.lang.String"/>
+	<parameter name="montoRedondeoImporteTotal" class="java.math.BigDecimal"/>
+	<parameter name="codigoTipoMoneda" class="java.lang.String"/>
+	<parameter name="icbper" class="java.lang.String"/>
+	<parameter name="operacionExportacion" class="java.lang.String"/>
+	<parameter name="totalDescuento" class="java.lang.String"/>
+	<parameter name="adicional12" class="java.lang.String"/>
+	<parameter name="adicionalesCabecera" class="java.util.Map"/>
+	<parameter name="importeOpGravada" class="java.math.BigDecimal"/>
+	<parameter name="importeInafecto" class="java.math.BigDecimal"/>
+	<parameter name="importeExonerado" class="java.math.BigDecimal"/>
+	<parameter name="importeGratuito" class="java.math.BigDecimal"/>
+	<parameter name="total" class="java.math.BigDecimal"/>
+	<parameter name="totalDescuentos" class="java.math.BigDecimal"/>
+	<field name="tipoMoneda" class="java.lang.String"/>
+	<pageHeader height="86" splitType="Stretch">
+		<element kind="frame" uuid="464e0aac-1d9d-42d5-af00-3e14c56c3fd0" x="0" y="0" width="290" height="84" printRepeatedValues="false">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<element kind="staticText" uuid="3356c25a-1be1-4003-997a-515d93689122" mode="Transparent" x="0" y="24" width="164" height="13" backcolor="#CCCCCC" fontSize="7.0" pdfFontName="Helvetica-Bold" bold="true" hTextAlign="Left" vTextAlign="Middle">
+				<text><![CDATA[Op. Inafecta]]></text>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="a4915899-eb23-4d81-bd98-c038279f3ae3" x="204" y="72" width="86" height="13" fontSize="7.0" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$P{total} == null
+    ? new java.math.BigDecimal("0.00")
+    : $P{total}]]></expression>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="staticText" uuid="3356c25a-1be1-4003-997a-515d93689122" mode="Transparent" x="0" y="0" width="164" height="13" backcolor="#CCCCCC" fontSize="7.0" pdfFontName="Helvetica-Bold" bold="true" hTextAlign="Left" vTextAlign="Middle">
+				<text><![CDATA[Op. Gravada]]></text>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="staticText" uuid="3356c25a-1be1-4003-997a-515d93689122" mode="Transparent" x="0" y="12" width="164" height="13" backcolor="#CCCCCC" fontSize="7.0" pdfFontName="Helvetica-Bold" bold="true" hTextAlign="Left" vTextAlign="Middle">
+				<text><![CDATA[I.G.V (18%)]]></text>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="617887de-2760-4b40-8b59-59899da73a93" x="168" y="0" width="30" height="13" fontSize="7.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{tipoMoneda}]]></expression>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="0ac6a648-7f68-496d-a6b9-53028d6911a8" x="204" y="48" width="86" height="13" fontSize="7.0" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$P{importeGratuito} == null
+    ? new java.math.BigDecimal("0.00")
+    : $P{importeGratuito}]]></expression>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="3a7ef26f-4d9e-4895-9109-6032ad18358c" x="204" y="0" width="86" height="13" fontSize="7.0" blankWhenNull="true" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$P{importeOpGravada} == null
+    ? new java.math.BigDecimal("0.00")
+    : $P{importeOpGravada}]]></expression>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="7d6505c3-f22e-458f-8215-eda86b0039bd" x="204" y="24" width="86" height="13" fontSize="7.0" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$P{importeInafecto} == null
+    ? new java.math.BigDecimal("0.00")
+    : $P{importeInafecto}]]></expression>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="staticText" uuid="3356c25a-1be1-4003-997a-515d93689122" mode="Transparent" x="0" y="48" width="164" height="13" backcolor="#CCCCCC" fontSize="7.0" pdfFontName="Helvetica-Bold" bold="true" hTextAlign="Left" vTextAlign="Middle">
+				<text><![CDATA[Op. Gratuita]]></text>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="staticText" uuid="3356c25a-1be1-4003-997a-515d93689122" mode="Transparent" x="0" y="72" width="164" height="13" backcolor="#CCCCCC" fontSize="7.0" pdfFontName="Helvetica-Bold" bold="true" hTextAlign="Left" vTextAlign="Middle">
+				<text><![CDATA[Importe Total]]></text>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="staticText" uuid="3356c25a-1be1-4003-997a-515d93689122" mode="Transparent" x="0" y="36" width="164" height="13" backcolor="#CCCCCC" fontSize="7.0" pdfFontName="Helvetica-Bold" bold="true" hTextAlign="Left" vTextAlign="Middle">
+				<text><![CDATA[Op. Exonerada]]></text>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="a4915899-eb23-4d81-bd98-c038279f3ae3" x="204" y="12" width="86" height="13" fontSize="7.0" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$P{importeIGV}]]></expression>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="0ac6a648-7f68-496d-a6b9-53028d6911a8" x="204" y="36" width="86" height="13" fontSize="7.0" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$P{importeExonerado} == null
+    ? new java.math.BigDecimal("0.00")
+    : $P{importeExonerado}]]></expression>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="308afbea-e2e5-490d-80da-c43f47d754d6" x="168" y="12" width="30" height="13" fontSize="7.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{tipoMoneda}]]></expression>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="04266a5e-5276-459b-81dc-48d553b4c929" x="168" y="24" width="30" height="13" fontSize="7.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{tipoMoneda}]]></expression>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="ddcb93dd-7405-42f3-8b86-5cb26b34506e" x="168" y="36" width="30" height="13" fontSize="7.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{tipoMoneda}]]></expression>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="3d6a8eb2-1e1e-4120-b092-8660f18e6fb6" x="168" y="48" width="30" height="13" fontSize="7.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{tipoMoneda}]]></expression>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="acba9330-8c9b-46cb-b92e-4411428a09d2" x="168" y="72" width="30" height="13" fontSize="7.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{tipoMoneda}]]></expression>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<box>
+					<topPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+				</box>
+			</element>
+			<element kind="line" uuid="de434d55-6377-4dd6-a4d0-bf02b7265c20" x="240" y="67" width="50" height="1">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			</element>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageHeader>
+</jasperReport>

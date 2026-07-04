@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoImportes" pageWidth="290" pageHeight="802" columnWidth="290" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="71f6580a-baa8-4f81-b011-c5ba5e4dc4a8">
+	<property name="ireport.zoom" value="1.9487171000000014"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="importes" class="java.util.Collection"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="traduccionIngles" class="java.lang.String"/>
+	<parameter name="porcentajeIGV" class="java.lang.String"/>
+	<detail>
+		<band height="13" splitType="Stretch">
+			<subreport>
+				<reportElement uuid="2608157d-46cb-4bb9-9972-71ef7408ed24" isPrintRepeatedValues="false" x="0" y="0" width="290" height="13" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$P{traduccionIngles}.equals("es_PE")||$P{traduccionIngles}.equals("")?true:false]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{importes})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoImportes_Espanol.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="13" splitType="Stretch">
+			<subreport>
+				<reportElement uuid="2608157d-46cb-4bb9-9972-71ef7408ed24" isPrintRepeatedValues="false" x="0" y="0" width="290" height="13" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$P{traduccionIngles}.equals("en_US")?true:false]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="porcentajeIGV">
+					<subreportParameterExpression><![CDATA[$P{porcentajeIGV}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REPORT_RESOURCE_BUNDLE">
+					<subreportParameterExpression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{importes})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoImportes_Ingles.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

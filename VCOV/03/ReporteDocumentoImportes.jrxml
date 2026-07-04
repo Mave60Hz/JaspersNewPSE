@@ -1,0 +1,97 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="ReporteDocumentoImportes" language="java" pageWidth="290" pageHeight="802" columnWidth="290" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="71f6580a-baa8-4f81-b011-c5ba5e4dc4a8">
+	<property name="ireport.zoom" value="1.9487171000000014"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="importes" class="java.util.Collection"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="traduccionIngles" class="java.lang.String"/>
+	<parameter name="porcentajeIGV" class="java.lang.String"/>
+	<parameter name="importeOpGravada" class="java.math.BigDecimal"/>
+	<parameter name="importeInafecto" class="java.math.BigDecimal"/>
+	<parameter name="importeExonerado" class="java.math.BigDecimal"/>
+	<parameter name="importeGratuito" class="java.math.BigDecimal"/>
+	<parameter name="importeIGV" class="java.lang.String"/>
+	<parameter name="total" class="java.math.BigDecimal"/>
+	<parameter name="codigoTipoMoneda" class="java.lang.String"/>
+	<parameter name="tipoMoneda" class="java.lang.String"/>
+	<detail>
+		<band height="13" splitType="Stretch">
+			<element kind="subreport" uuid="2608157d-46cb-4bb9-9972-71ef7408ed24" x="0" y="0" width="290" height="13" printRepeatedValues="false" removeLineWhenBlank="true">
+				<printWhenExpression><![CDATA[$P{traduccionIngles}.equals("es_PE")||$P{traduccionIngles}.equals("")?true:false]]></printWhenExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{importes})]]></dataSourceExpression>
+				<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoImportes_Espanol.jasper"]]></expression>
+				<parameter name="importes">
+					<expression><![CDATA[$P{importes}]]></expression>
+				</parameter>
+				<parameter name="porcentajeIGV">
+					<expression><![CDATA[$P{porcentajeIGV}]]></expression>
+				</parameter>
+				<parameter name="REPORT_RESOURCE_BUNDLE">
+					<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+				</parameter>
+				<parameter name="importeOpGravada">
+					<expression><![CDATA[$P{importeOpGravada}]]></expression>
+				</parameter>
+				<parameter name="importeInafecto">
+					<expression><![CDATA[$P{importeInafecto}]]></expression>
+				</parameter>
+				<parameter name="importeExonerado">
+					<expression><![CDATA[$P{importeExonerado}]]></expression>
+				</parameter>
+				<parameter name="importeGratuito">
+					<expression><![CDATA[$P{importeGratuito}]]></expression>
+				</parameter>
+				<parameter name="importeIGV">
+					<expression><![CDATA[$P{importeIGV}]]></expression>
+				</parameter>
+				<parameter name="total">
+					<expression><![CDATA[$P{total}]]></expression>
+				</parameter>
+				<parameter name="codigoTipoMoneda">
+					<expression><![CDATA[$P{codigoTipoMoneda}]]></expression>
+				</parameter>
+				<parameter name="tipoMoneda">
+					<expression><![CDATA[$P{tipoMoneda}]]></expression>
+				</parameter>
+			</element>
+		</band>
+		<band height="13" splitType="Stretch">
+			<element kind="subreport" uuid="2608157d-46cb-4bb9-9972-71ef7408ed24" x="0" y="0" width="290" height="13" printRepeatedValues="false" removeLineWhenBlank="true">
+				<printWhenExpression><![CDATA[$P{traduccionIngles}.equals("en_US")?true:false]]></printWhenExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{importes})]]></dataSourceExpression>
+				<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoImportes_Ingles.jasper"]]></expression>
+				<parameter name="porcentajeIGV">
+					<expression><![CDATA[$P{porcentajeIGV}]]></expression>
+				</parameter>
+				<parameter name="REPORT_RESOURCE_BUNDLE">
+					<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+				</parameter>
+				<parameter name="importeOpGravada">
+					<expression><![CDATA[$P{importeOpGravada}]]></expression>
+				</parameter>
+				<parameter name="importeInafecto">
+					<expression><![CDATA[$P{importeInafecto}]]></expression>
+				</parameter>
+				<parameter name="importeExonerado">
+					<expression><![CDATA[$P{importeExonerado}]]></expression>
+				</parameter>
+				<parameter name="importeGratuito">
+					<expression><![CDATA[$P{importeGratuito}]]></expression>
+				</parameter>
+				<parameter name="importeIGV">
+					<expression><![CDATA[$P{importeIGV}]]></expression>
+				</parameter>
+				<parameter name="total">
+					<expression><![CDATA[$P{total}]]></expression>
+				</parameter>
+				<parameter name="codigoTipoMoneda">
+					<expression><![CDATA[$P{codigoTipoMoneda}]]></expression>
+				</parameter>
+				<parameter name="tipoMoneda">
+					<expression><![CDATA[$P{tipoMoneda}]]></expression>
+				</parameter>
+			</element>
+		</band>
+	</detail>
+</jasperReport>

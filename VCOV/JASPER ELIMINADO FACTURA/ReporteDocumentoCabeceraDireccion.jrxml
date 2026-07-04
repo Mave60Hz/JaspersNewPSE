@@ -1,0 +1,14 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="ReporteDocumentoCabeceraDireccion" language="groovy" pageWidth="242" pageHeight="802" columnWidth="242" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="ccc96e1d-aee2-4555-ae0d-71a29e10d32c">
+	<property name="ireport.zoom" value="1.771561000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="direccionCliente" class="java.lang.String"/>
+	<detail>
+		<band height="9" splitType="Stretch">
+			<element kind="textField" uuid="328337fe-2533-4d6b-95d3-5bb8b8a4d42c" x="0" y="0" width="242" height="9" fontSize="7.0" vTextAlign="Top">
+				<expression><![CDATA[$P{direccionCliente}]]></expression>
+			</element>
+		</band>
+	</detail>
+</jasperReport>

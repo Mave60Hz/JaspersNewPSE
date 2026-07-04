@@ -1,0 +1,31 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="ReporteDocumentoPie" language="java" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="f5040223-5dee-4573-8130-1d5360c73f86">
+	<property name="ireport.zoom" value="1.610510000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="numeroResolucion" class="java.lang.String"/>
+	<parameter name="rutaCodigoBarras" class="java.lang.String"/>
+	<parameter name="codigoBarras_qr" class="java.lang.String"/>
+	<parameter name="qrImage" class="java.io.InputStream"/>
+	<summary height="87">
+		<element kind="image" uuid="c1010a5c-3452-42e9-a5fe-a3a8ec7cc53e" x="20" y="4" width="50" height="55" hImageAlign="Left">
+			<expression><![CDATA[$P{qrImage}]]></expression>
+			<box bottomPadding="0">
+				<pen lineWidth="0.0"/>
+				<topPen lineWidth="0.0"/>
+				<leftPen lineWidth="0.0"/>
+				<bottomPen lineWidth="0.0"/>
+				<rightPen lineWidth="0.0"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="f168aa87-c281-42cc-a14b-78c064ddad39" x="0" y="63" width="541" height="12" fontSize="7.0">
+			<text><![CDATA[Representación impresa de la Factura Electrónica]]></text>
+		</element>
+		<element kind="textField" uuid="a19143b0-81f2-4698-9e47-b989830a52b5" x="0" y="75" width="541" height="12" fontSize="7.0" blankWhenNull="true">
+			<expression><![CDATA["Autorizado mediante resolución de intendencia N° "+$P{numeroResolucion}+" /SUNAT"]]></expression>
+		</element>
+		<element kind="textField" uuid="40ecc04d-ec2d-4087-acd6-434e78595c88" x="-11" y="50" width="91" height="13" markup="styled" fontSize="7.0" pdfFontName="Helvetica-Oblique" italic="true" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Powered by Bizlinks"]]></expression>
+		</element>
+	</summary>
+</jasperReport>

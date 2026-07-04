@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoMotivoNota" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="a828d426-d364-4b1f-868e-866bdd7ec841">
+	<property name="ireport.zoom" value="1.7715610000000017"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="motivoDocumento" class="java.lang.String"/>
+	<parameter name="motivoNota" class="java.lang.String"/>
+	<parameter name="comprobanteAfectado" class="java.lang.String"/>
+	<pageHeader>
+		<band height="30">
+			<frame>
+				<reportElement uuid="70ac4145-1216-4b21-95f0-3dde5458cc4d" x="0" y="0" width="400" height="25"/>
+				<box>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<staticText>
+					<reportElement uuid="53e9566b-7f32-47ed-9d0b-8fdf459fb7f5" mode="Opaque" x="0" y="0" width="100" height="12" forecolor="#FFFFFF" backcolor="#404040"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7" isBold="true"/>
+						<paragraph leftIndent="2"/>
+					</textElement>
+					<text><![CDATA[MOTIVO:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="897b1b10-27b5-458e-ab23-6a5f4dcf3fb6" mode="Opaque" x="0" y="12" width="100" height="13" forecolor="#FFFFFF" backcolor="#404040"/>
+					<box>
+						<topPen lineWidth="1.0" lineColor="#000000"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="7" isBold="true"/>
+						<paragraph leftIndent="2"/>
+					</textElement>
+					<text><![CDATA[NRO.DOC.QUE MODIFICA:]]></text>
+				</staticText>
+				<textField>
+					<reportElement uuid="6997e1e6-6382-41b1-ab22-7a82db5c2199" x="100" y="0" width="300" height="12"/>
+					<box>
+						<leftPen lineWidth="1.0"/>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+						<paragraph leftIndent="2"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{motivoNota}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement uuid="38524db6-f2a5-4da3-8909-11d67d32a4d0" x="100" y="12" width="300" height="12"/>
+					<box>
+						<leftPen lineWidth="1.0"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+						<paragraph leftIndent="2"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{comprobanteAfectado}]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageHeader>
+	<summary>
+		<band height="39" splitType="Immediate">
+			<printWhenExpression><![CDATA[false]]></printWhenExpression>
+			<rectangle>
+				<reportElement uuid="45604d6a-f720-4c4e-91a7-d3ffafae9252" isPrintRepeatedValues="false" mode="Transparent" x="0" y="0" width="555" height="32" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="a4e19fed-fc06-4658-9435-68deda3ed091" isPrintRepeatedValues="false" x="3" y="11" width="549" height="18" isRemoveLineWhenBlank="true"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{motivoDocumento}.substring(0,$P{motivoDocumento}.lastIndexOf("<br/>"))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="7cf38a79-9f7a-47f2-ad1c-0f09aa812920" isPrintRepeatedValues="false" x="3" y="1" width="65" height="11" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.motivo_sustento} + ":"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="a4e19fed-fc06-4658-9435-68deda3ed091" isPrintRepeatedValues="false" x="68" y="1" width="484" height="11" isRemoveLineWhenBlank="true"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{motivoDocumento}.substring($P{motivoDocumento}.lastIndexOf("<br/>") + 5)]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

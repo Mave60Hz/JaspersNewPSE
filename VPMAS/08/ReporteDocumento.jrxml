@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumento" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="56f7bc8e-0b74-45f4-b04a-9751844789c3">
+	<property name="ireport.zoom" value="1.5026296018031562"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="logo" class="java.io.InputStream"/>
+	<parameter name="codigoTributarioEmisor" class="java.lang.String"/>
+	<parameter name="codigoTipoDocumento" class="java.lang.String"/>
+	<parameter name="numeroDocumento" class="java.lang.String"/>
+	<parameter name="razonSocialEmisor" class="java.lang.String"/>
+	<parameter name="direccionEmisor" class="java.lang.String"/>
+	<parameter name="datosCabecera" class="java.util.Collection"/>
+	<parameter name="montoTotalLetras" class="java.lang.String"/>
+	<parameter name="importes" class="java.util.Collection"/>
+	<parameter name="observacionSUNAT" class="java.lang.String"/>
+	<parameter name="porcentajePercepcion" class="java.math.BigDecimal"/>
+	<parameter name="montoPercepcion" class="java.math.BigDecimal"/>
+	<parameter name="baseImponiblePercepcion" class="java.math.BigDecimal"/>
+	<parameter name="totalPercepcion" class="java.math.BigDecimal"/>
+	<parameter name="porcentajeDetraccion" class="java.math.BigDecimal"/>
+	<parameter name="montoDetraccion" class="java.math.BigDecimal"/>
+	<parameter name="montoDetraccionReferencial" class="java.math.BigDecimal"/>
+	<parameter name="descripcionDetraccion" class="java.lang.String"/>
+	<parameter name="rucTransportista" class="java.lang.String"/>
+	<parameter name="razonSocialTransportista" class="java.lang.String"/>
+	<parameter name="numeroLicenciaConducir" class="java.lang.String"/>
+	<parameter name="numeroConstanciaVehiculo" class="java.lang.String"/>
+	<parameter name="placaVehiculo" class="java.lang.String"/>
+	<parameter name="marcaVehiculo" class="java.lang.String"/>
+	<parameter name="direccionPuntoPartida" class="java.lang.String"/>
+	<parameter name="direccionPuntoLlegada" class="java.lang.String"/>
+	<parameter name="camposAdicionales" class="java.util.Collection"/>
+	<parameter name="leyendas" class="java.util.Collection"/>
+	<parameter name="numeroResolucion" class="java.lang.String"/>
+	<parameter name="rutaCodigoBarras" class="java.lang.String"/>
+	<parameter name="traduccionIngles" class="java.lang.String"/>
+	<parameter name="porcentajeIGV" class="java.lang.String"/>
+	<parameter name="referenciasNota" class="java.lang.String"/>
+	<parameter name="items" class="java.util.Collection"/>
+	<parameter name="motivoDocumento" class="java.lang.String"/>
+	<parameter name="codigoBarras_qr" class="java.lang.String"/>
+	<parameter name="telefono" class="java.lang.String"/>
+	<parameter name="fax" class="java.lang.String"/>
+	<parameter name="adicional1" class="java.lang.String"/>
+	<parameter name="direccionCliente" class="java.lang.String"/>
+	<parameter name="codigoTributarioCliente" class="java.lang.String"/>
+	<parameter name="razonSocialCliente" class="java.lang.String"/>
+	<parameter name="adicional2" class="java.lang.String"/>
+	<parameter name="vendedor" class="java.lang.String"/>
+	<parameter name="zona" class="java.lang.String"/>
+	<parameter name="pedido" class="java.lang.String"/>
+	<parameter name="adicional3" class="java.lang.String"/>
+	<parameter name="ordenCompra" class="java.lang.String"/>
+	<parameter name="adicional4" class="java.lang.String"/>
+	<parameter name="fechaVencimiento" class="java.lang.String"/>
+	<parameter name="incoterm" class="java.lang.String"/>
+	<parameter name="operacionGravada" class="java.lang.String"/>
+	<parameter name="operacionInafecta" class="java.lang.String"/>
+	<parameter name="operacionExonerada" class="java.lang.String"/>
+	<parameter name="operacionGratuita" class="java.lang.String"/>
+	<parameter name="importeIGV" class="java.lang.String"/>
+	<parameter name="totalPagar" class="java.lang.String"/>
+	<parameter name="fechaEmision" class="java.lang.String"/>
+	<parameter name="motivoNota" class="java.lang.String"/>
+	<parameter name="comprobanteAfectado" class="java.lang.String"/>
+	<parameter name="adicional5" class="java.lang.String"/>
+	<parameter name="codigoTipoMoneda" class="java.lang.String"/>
+	<title>
+		<band height="111" splitType="Immediate">
+			<image onErrorType="Blank">
+				<reportElement uuid="df1887bb-775c-43f3-90da-d0fc8bfe48a6" x="0" y="39" width="118" height="60"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<subreport>
+				<reportElement uuid="52826bc3-43c0-4f3b-bf41-f7ab4ccc7ebc" x="381" y="27" width="174" height="72"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="numeroDocumento">
+					<subreportParameterExpression><![CDATA[$P{numeroDocumento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codigoTributarioEmisor">
+					<subreportParameterExpression><![CDATA[$P{codigoTributarioEmisor}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="traduccionIngles">
+					<subreportParameterExpression><![CDATA[$P{traduccionIngles}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REPORT_RESOURCE_BUNDLE">
+					<subreportParameterExpression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoIdentificacion.jasper"]]></subreportExpression>
+			</subreport>
+			<frame>
+				<reportElement uuid="05bd4b3e-453e-4770-80ad-15a2a9d8c15c" x="122" y="15" width="253" height="96"/>
+				<line>
+					<reportElement uuid="09dc7e93-371b-4f14-9cd5-e47ec2a509b0" x="0" y="0" width="1" height="95"/>
+				</line>
+				<staticText>
+					<reportElement uuid="23e4fddc-dac1-40e6-8ea1-c59f5eac8d0b" x="4" y="0" width="70" height="12"/>
+					<textElement>
+						<font size="7" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<text><![CDATA[NOTA DÉBITO N°:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="a8790de9-61df-4bee-b7d4-df90694b4fd8" x="4" y="12" width="70" height="12"/>
+					<textElement>
+						<font size="7" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<text><![CDATA[FECHA EMISIÓN:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement uuid="768b8b9a-f6a5-4064-a84a-3817c72f7fa5" x="74" y="36" width="179" height="24"/>
+					<textElement>
+						<font fontName="Arial Narrow" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{direccionEmisor}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement uuid="eceea352-9af9-44d3-8c20-5af6aefbae9f" x="4" y="24" width="70" height="12"/>
+					<textElement>
+						<font size="7" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<text><![CDATA[EMISOR:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement uuid="785a5637-e9ba-40f1-9f0b-f084970c242c" x="74" y="24" width="179" height="12"/>
+					<textElement>
+						<font size="7" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{razonSocialEmisor}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement uuid="77d3924b-4541-48a6-a354-1a59f1071b48" x="4" y="36" width="70" height="12"/>
+					<textElement>
+						<font size="7" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<text><![CDATA[DIRECCIÓN:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="4403a4cc-38a0-4985-8a1a-31c4f6ff77d8" x="4" y="60" width="70" height="12"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<text><![CDATA[TELÉFONO:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement uuid="f677f5b9-ff2f-4234-b69f-2ceae1bd7f82" x="4" y="72" width="70" height="12"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7" pdfFontName="Helvetica-Bold"/>
+					</textElement>
+					<text><![CDATA[FAX:]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement uuid="6dab23ae-a060-4eba-8bb7-87c93f2990e6" x="74" y="0" width="179" height="12"/>
+					<textElement>
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{numeroDocumento}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement uuid="a3747d79-6f8c-4104-bafd-38fb0d0218d4" x="74" y="12" width="179" height="12"/>
+					<textElement>
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{fechaEmision}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement uuid="de341398-77fe-4c49-884e-95ca907d85f9" x="74" y="60" width="179" height="12"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{telefono}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement uuid="b7075f68-ebdf-4c2a-9753-9b26787f2eff" x="74" y="72" width="179" height="12"/>
+					<textElement verticalAlignment="Middle">
+						<font size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{fax}]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="45" splitType="Stretch">
+			<subreport>
+				<reportElement uuid="52826bc3-43c0-4f3b-bf41-f7ab4ccc7ebc" x="0" y="0" width="555" height="45" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$V{PAGE_NUMBER}==1?true:false]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="adicional1">
+					<subreportParameterExpression><![CDATA[$P{adicional1}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fax">
+					<subreportParameterExpression><![CDATA[$P{fax}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="vendedor">
+					<subreportParameterExpression><![CDATA[$P{vendedor}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="adicional4">
+					<subreportParameterExpression><![CDATA[$P{adicional4}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="adicional5">
+					<subreportParameterExpression><![CDATA[$P{adicional5}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fechaVencimiento">
+					<subreportParameterExpression><![CDATA[$P{fechaVencimiento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="adicional2">
+					<subreportParameterExpression><![CDATA[$P{adicional2}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="adicional3">
+					<subreportParameterExpression><![CDATA[$P{adicional3}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="numeroDocumento">
+					<subreportParameterExpression><![CDATA[$P{numeroDocumento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="telefono">
+					<subreportParameterExpression><![CDATA[$P{telefono}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="razonSocialCliente">
+					<subreportParameterExpression><![CDATA[$P{razonSocialCliente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="ordenCompra">
+					<subreportParameterExpression><![CDATA[$P{ordenCompra}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codigoTributarioCliente">
+					<subreportParameterExpression><![CDATA[$P{codigoTributarioCliente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="direccionCliente">
+					<subreportParameterExpression><![CDATA[$P{direccionCliente}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="incoterm">
+					<subreportParameterExpression><![CDATA[$P{incoterm}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fechaEmision">
+					<subreportParameterExpression><![CDATA[$P{fechaEmision}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="pedido">
+					<subreportParameterExpression><![CDATA[$P{pedido}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="zona">
+					<subreportParameterExpression><![CDATA[$P{zona}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REPORT_RESOURCE_BUNDLE">
+					<subreportParameterExpression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{datosCabecera})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoCabecera.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="13" splitType="Immediate">
+			<subreport>
+				<reportElement uuid="b627f231-88d3-4dd8-9682-7485ccc3205b" x="0" y="0" width="555" height="13"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="items">
+					<subreportParameterExpression><![CDATA[$P{items}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="numeroDocumento">
+					<subreportParameterExpression><![CDATA[$P{numeroDocumento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REPORT_RESOURCE_BUNDLE">
+					<subreportParameterExpression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoDetalle.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<summary>
+		<band height="68" splitType="Immediate">
+			<subreport>
+				<reportElement uuid="b627f231-88d3-4dd8-9682-7485ccc3205b" positionType="Float" x="0" y="0" width="555" height="68"/>
+				<subreportParameter name="importeIGV">
+					<subreportParameterExpression><![CDATA[$P{importeIGV}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="montoDetraccion">
+					<subreportParameterExpression><![CDATA[$P{montoDetraccion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="totalPercepcion">
+					<subreportParameterExpression><![CDATA[$P{totalPercepcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="montoDetraccionReferencial">
+					<subreportParameterExpression><![CDATA[$P{montoDetraccionReferencial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descripcionDetraccion">
+					<subreportParameterExpression><![CDATA[$P{descripcionDetraccion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="porcentajeIGV">
+					<subreportParameterExpression><![CDATA[$P{porcentajeIGV}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="montoTotalLetras">
+					<subreportParameterExpression><![CDATA[$P{montoTotalLetras}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codigoBarras_qr">
+					<subreportParameterExpression><![CDATA[$P{codigoBarras_qr}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="importes">
+					<subreportParameterExpression><![CDATA[$P{importes}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="traduccionIngles">
+					<subreportParameterExpression><![CDATA[$P{traduccionIngles}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="porcentajePercepcion">
+					<subreportParameterExpression><![CDATA[$P{porcentajePercepcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="razonSocialTransportista">
+					<subreportParameterExpression><![CDATA[$P{razonSocialTransportista}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="numeroConstanciaVehiculo">
+					<subreportParameterExpression><![CDATA[$P{numeroConstanciaVehiculo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="operacionGratuita">
+					<subreportParameterExpression><![CDATA[$P{operacionGratuita}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="observacionSUNAT">
+					<subreportParameterExpression><![CDATA[$P{observacionSUNAT}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="operacionInafecta">
+					<subreportParameterExpression><![CDATA[$P{operacionInafecta}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="montoPercepcion">
+					<subreportParameterExpression><![CDATA[$P{montoPercepcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="leyendas">
+					<subreportParameterExpression><![CDATA[$P{leyendas}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="rutaCodigoBarras">
+					<subreportParameterExpression><![CDATA[$P{rutaCodigoBarras}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="comprobanteAfectado">
+					<subreportParameterExpression><![CDATA[$P{comprobanteAfectado}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="direccionPuntoPartida">
+					<subreportParameterExpression><![CDATA[$P{direccionPuntoPartida}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="porcentajeDetraccion">
+					<subreportParameterExpression><![CDATA[$P{porcentajeDetraccion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="numeroLicenciaConducir">
+					<subreportParameterExpression><![CDATA[$P{numeroLicenciaConducir}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="placaVehiculo">
+					<subreportParameterExpression><![CDATA[$P{placaVehiculo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="operacionExonerada">
+					<subreportParameterExpression><![CDATA[$P{operacionExonerada}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="marcaVehiculo">
+					<subreportParameterExpression><![CDATA[$P{marcaVehiculo}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="baseImponiblePercepcion">
+					<subreportParameterExpression><![CDATA[$P{baseImponiblePercepcion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="numeroResolucion">
+					<subreportParameterExpression><![CDATA[$P{numeroResolucion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="camposAdicionales">
+					<subreportParameterExpression><![CDATA[$P{camposAdicionales}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="totalPagar">
+					<subreportParameterExpression><![CDATA[$P{totalPagar}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="motivoDocumento">
+					<subreportParameterExpression><![CDATA[$P{motivoDocumento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="motivoNota">
+					<subreportParameterExpression><![CDATA[$P{motivoNota}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="referenciasNota">
+					<subreportParameterExpression><![CDATA[$P{referenciasNota}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="rucTransportista">
+					<subreportParameterExpression><![CDATA[$P{rucTransportista}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="direccionPuntoLlegada">
+					<subreportParameterExpression><![CDATA[$P{direccionPuntoLlegada}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="operacionGravada">
+					<subreportParameterExpression><![CDATA[$P{operacionGravada}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REPORT_RESOURCE_BUNDLE">
+					<subreportParameterExpression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codigoTipoMoneda">
+					<subreportParameterExpression><![CDATA[$P{codigoTipoMoneda}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoResumen.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</summary>
+</jasperReport>

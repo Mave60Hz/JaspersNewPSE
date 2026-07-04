@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoAnticipo" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="079ed862-ac2e-4ec2-a615-80c874ded2f0">
+	<property name="ireport.zoom" value="1.7715610000000022"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="totalAnticipo" class="java.math.BigDecimal"/>
+	<variable name="formatoTotalAnticipo" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<summary>
+		<band height="34" splitType="Immediate">
+			<textField>
+				<reportElement stretchType="RelativeToBandHeight" isPrintRepeatedValues="false" x="0" y="0" width="120" height="11" isRemoveLineWhenBlank="true" uuid="ba402f0a-7f05-4f18-aff3-607516daaf1a">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.anticipo}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement isPrintRepeatedValues="false" mode="Transparent" x="0" y="11" width="555" height="21" isRemoveLineWhenBlank="true" uuid="337254ff-a5f4-446d-b1a6-bb1ae7d04dd8">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement isPrintRepeatedValues="false" x="3" y="15" width="65" height="13" isRemoveLineWhenBlank="true" uuid="215d9bfd-1bfe-446d-bf5f-b2b89aa1a16d">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.total_anticipo}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" x="68" y="15" width="80" height="13" isRemoveLineWhenBlank="true" uuid="85ab0b42-1904-4b0a-a706-99b35491b90f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoTotalAnticipo}.format($P{totalAnticipo}.doubleValue())]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

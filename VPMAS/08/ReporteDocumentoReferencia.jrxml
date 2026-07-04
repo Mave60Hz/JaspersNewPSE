@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoReferencia" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="bd55289b-0f76-4890-83c7-52b5c4ae31fd">
+	<property name="ireport.zoom" value="1.7715610000000017"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="referenciasNota" class="java.lang.String"/>
+	<summary>
+		<band height="46" splitType="Stretch">
+			<rectangle>
+				<reportElement isPrintRepeatedValues="false" mode="Transparent" x="0" y="12" width="555" height="32" uuid="45604d6a-f720-4c4e-91a7-d3ffafae9252">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement stretchType="RelativeToBandHeight" isPrintRepeatedValues="false" x="0" y="2" width="120" height="10" isRemoveLineWhenBlank="true" uuid="a222fac0-6696-463c-89d2-d96ccd8196e9">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.factura_boleta_referenciado}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" x="3" y="12" width="550" height="30" isRemoveLineWhenBlank="true" uuid="62d3653c-1813-462a-86f9-1ec2a29caa1b"/>
+				<textElement textAlignment="Justified">
+					<font size="7" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{referenciasNota}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

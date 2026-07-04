@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoIdentificacion_Espanol" pageWidth="216" pageHeight="802" columnWidth="216" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="0dd1f539-82bc-4d4b-a427-99e61d6b8810">
+	<property name="ireport.zoom" value="1.771561000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="codigoTributarioEmisor" class="java.lang.String"/>
+	<parameter name="numeroDocumento" class="java.lang.String"/>
+	<title>
+		<band height="111">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="1" width="216" height="110" uuid="1ea577be-2083-42a4-91fa-d46820e2316a"/>
+				<box>
+					<pen lineWidth="1.75"/>
+					<topPen lineWidth="1.75"/>
+					<leftPen lineWidth="1.75"/>
+					<bottomPen lineWidth="1.75"/>
+					<rightPen lineWidth="1.75"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="17" y="17" width="68" height="23" uuid="b6fc4446-011e-4b24-93ef-77ece7b96afe"/>
+				<textElement textAlignment="Right" markup="none">
+					<font size="16" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.cabecera_ruc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="89" y="42" width="120" height="23" uuid="3da2a465-e440-4646-8e9b-15bf5d5c014c"/>
+				<textElement markup="none">
+					<font size="16" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.electronica}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="89" y="17" width="117" height="23" uuid="9f328fb3-2221-4da9-b7fb-838f2880e3e7"/>
+				<textElement>
+					<font size="16" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{codigoTributarioEmisor}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="4" y="42" width="80" height="23" uuid="ed29a717-7e7e-4d35-9a80-8dc1ce9fa18a"/>
+				<textElement textAlignment="Right">
+					<font size="16" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.factura}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="30" y="64" width="152" height="25" uuid="bdfc2667-7639-4419-a52e-e0384f4a56ac"/>
+				<textElement textAlignment="Center">
+					<font size="16" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{numeroDocumento}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+</jasperReport>

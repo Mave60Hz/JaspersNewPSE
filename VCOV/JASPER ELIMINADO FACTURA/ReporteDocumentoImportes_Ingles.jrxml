@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoImportes_Ingles" pageWidth="290" pageHeight="802" columnWidth="290" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="71f6580a-baa8-4f81-b011-c5ba5e4dc4a8">
+	<property name="ireport.zoom" value="1.9487171000000014"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="porcentajeIGV" class="java.lang.String"/>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="tipoMoneda" class="java.lang.String"/>
+	<field name="cantidad" class="java.lang.String"/>
+	<detail>
+		<band height="13" splitType="Stretch">
+			<textField isBlankWhenNull="false">
+				<reportElement x="0" y="0" width="164" height="13" uuid="4100c464-b7d1-465d-a5c2-f052b873bb67"/>
+				<textElement verticalAlignment="Middle" markup="styled">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{descripcion}.equals("Op. Gravada") ? $R{comprobante.operacion_gravada} :
+($F{descripcion}.equals("Op. Inafecta") ? $R{comprobante.operacion_inafecta} :
+($F{descripcion}.equals("Op. Exonerada") ? $R{comprobante.operacion_exonerada} :
+($F{descripcion}.equals("Op. Gratuita") ? $R{comprobante.operacion_gratuita} :
+($F{descripcion}.contains("I.G.V") ? $R{comprobante.igv} + " " + $P{porcentajeIGV} :
+($F{descripcion}.equals("Descuentos Globales") ? $R{comprobante.descuentos_globales} :
+($F{descripcion}.equals("Total Descuentos") ? $R{comprobante.total_descuentos} :
+($F{descripcion}.equals("I.S.C") ? $R{comprobante.isc} :
+($F{descripcion}.equals("Otros Tributos") ? $R{comprobante.otros_tributos} :
+($F{descripcion}.equals("Total Otros Cargos") ? "Other Charges" :
+($F{descripcion}.equals("Importe Total") ? $R{comprobante.importe_total} :
+($F{descripcion}.equals("Op. Exportacion")
+    && $F{cantidad} != null
+    && !$F{cantidad}.isEmpty()
+    && !$F{cantidad}.equals("0.00")
+    ? "Export Operation"
+    : ""
+))))))))))))]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="204" y="0" width="86" height="13" uuid="18029153-1339-4180-bd0e-f2f4e376dedb"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement x="168" y="0" width="30" height="13" uuid="f80c2865-c1f1-43ca-8ada-b87b00ce03aa"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipoMoneda}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,147 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="ReporteDocumentoCabecera" language="java" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="0dd1f539-82bc-4d4b-a427-99e61d6b8810">
+	<property name="ireport.zoom" value="2.3579476910000055"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="fechaEmision" class="java.lang.String"/>
+	<parameter name="razonSocialCliente" class="java.lang.String"/>
+	<parameter name="codigoTipoMoneda" class="java.lang.String"/>
+	<parameter name="tipoDocumentoAdquiriente" class="java.lang.String"/>
+	<parameter name="adicional2" class="java.lang.String"/>
+	<parameter name="direccionCliente" class="java.lang.String"/>
+	<parameter name="horaEmision" class="java.lang.String"/>
+	<field name="campo1" class="java.lang.String"/>
+	<field name="campo2" class="java.lang.String"/>
+	<field name="campo3" class="java.lang.String"/>
+	<field name="campo4" class="java.lang.String"/>
+	<field name="campo5" class="java.lang.String"/>
+	<field name="campo6" class="java.lang.String"/>
+	<columnHeader height="32" splitType="Stretch">
+		<element kind="textField" uuid="e42a47ab-1197-41ba-8de2-d3b9224f2fd3" stretchType="ElementGroupHeight" x="59" y="18" width="242" height="13" fontSize="7.0" textAdjust="StretchHeight" printWhenDetailOverflows="true" vTextAlign="Top">
+			<expression><![CDATA[$P{direccionCliente} == null
+|| $P{direccionCliente}.trim().isEmpty()
+|| "PE".equals($P{direccionCliente}.trim())
+? "-"
+: $P{direccionCliente}]]></expression>
+		</element>
+		<element kind="textField" uuid="8718b321-0498-4dc6-a3b2-0f3bb9e3ec9a" x="418" y="0" width="103" height="13" fontSize="7.0" vTextAlign="Top">
+			<expression><![CDATA[$P{fechaEmision} + "  " + $P{horaEmision}]]></expression>
+		</element>
+		<element kind="textField" uuid="67de29b4-5d49-42bb-ad0a-948aec6baaec" x="418" y="18" width="103" height="13" fontSize="7.0" vTextAlign="Top">
+			<expression><![CDATA[$P{codigoTipoMoneda}.equals("PEN")?"Sol":$P{codigoTipoMoneda}.equals("USD")?"Dolar":$P{codigoTipoMoneda}.equals("EUR")?"Euro":"-"]]></expression>
+		</element>
+		<element kind="staticText" uuid="37d7b2f3-e26a-4aab-85bf-6cda2f8592b0" x="410" y="18" width="8" height="13" fontSize="7.0" bold="true" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[:]]></text>
+		</element>
+		<element kind="staticText" uuid="4b341ded-cebf-41c1-a6aa-b6629d356c41" x="51" y="18" width="8" height="13" fontSize="7.0" bold="true" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[:]]></text>
+		</element>
+		<element kind="staticText" uuid="9551322e-2bb4-4b68-989b-97c8cff72ce3" x="51" y="0" width="8" height="13" fontSize="7.0" bold="true" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[:]]></text>
+		</element>
+		<element kind="staticText" uuid="ddf7ebf5-d98a-4699-867f-540375ddca84" x="410" y="0" width="8" height="13" fontSize="7.0" bold="true" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[:]]></text>
+		</element>
+		<element kind="staticText" uuid="da13e144-de0a-419b-b159-c07dfb963850" x="341" y="0" width="68" height="13" fontSize="7.0" pdfFontName="Helvetica-Bold" bold="true" vTextAlign="Top">
+			<text><![CDATA[Fecha Emisión]]></text>
+		</element>
+		<element kind="staticText" uuid="bc7408ba-5fca-4dc7-ad1f-d3b54e6fdf0f" x="341" y="18" width="68" height="13" fontSize="7.0" pdfFontName="Helvetica-Bold" bold="true" vTextAlign="Top">
+			<text><![CDATA[Moneda]]></text>
+		</element>
+		<element kind="textField" uuid="e0f0fef6-193f-4c14-94a5-53488c4a44c5" x="59" y="0" width="242" height="18" fontSize="7.0" vTextAlign="Top">
+			<expression><![CDATA[$P{razonSocialCliente}]]></expression>
+		</element>
+		<element kind="staticText" uuid="86447b02-6ccb-4e2e-83f4-524eb9ada0e5" x="2" y="0" width="49" height="13" fontSize="7.0" pdfFontName="Helvetica-Bold" bold="true" vTextAlign="Top">
+			<text><![CDATA[Señor(es)]]></text>
+		</element>
+		<element kind="textField" uuid="ba0a37f4-d2e9-4ba3-9a64-969aaa778058" x="2" y="18" width="49" height="13" fontSize="7.0" pdfFontName="Helvetica-Bold" textAdjust="StretchHeight" printWhenDetailOverflows="true" bold="true" vTextAlign="Top">
+			<expression><![CDATA[$P{tipoDocumentoAdquiriente}.equals("0")?"Documento":
+$P{tipoDocumentoAdquiriente}.equals("1")?"DNI":
+$P{tipoDocumentoAdquiriente}.equals("4")?"Carnet de Extranjeria":
+$P{tipoDocumentoAdquiriente}.equals("6")?"RUC":
+$P{tipoDocumentoAdquiriente}.equals("7")?"Pasaporte":
+$P{tipoDocumentoAdquiriente}.equals("A")?"Ced. Diplomatica de Identidad":
+$P{tipoDocumentoAdquiriente}.equals("B")?"DOC.IDENT.PAIS.RESIDENCIA-NO.D":
+$P{tipoDocumentoAdquiriente}.equals("C")?"TIN - Doc Trib PP.NN":
+$P{tipoDocumentoAdquiriente}.equals("D")?"IN - Doc Trib PP.JJ":
+$P{tipoDocumentoAdquiriente}.equals("E")?"TAM":
+$P{tipoDocumentoAdquiriente}.equals("F")?"PTP":
+$P{tipoDocumentoAdquiriente}.equals("G")?"Salvoconducto":
+$P{tipoDocumentoAdquiriente}.equals("H")?"CPP":"-"]]></expression>
+		</element>
+	</columnHeader>
+	<summary height="35" splitType="Stretch">
+		<element kind="textField" uuid="1117a2df-5c5e-44b2-bed8-7f7d047e7f9d" mode="Transparent" x="0" y="4" width="23" height="31" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$R{comprobante.item}]]></expression>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="textField" uuid="d0edef79-8129-4b00-93c0-9214b3b17763" x="332" y="4" width="23" height="31" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$R{comprobante.unidad_medida}]]></expression>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="textField" uuid="dca9ed76-f8fb-4846-880f-64f9a909a709" x="73" y="4" width="259" height="31" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$R{comprobante.descripcion}]]></expression>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="textField" uuid="ba764a85-eedb-49c9-8cb5-20462fcc047d" x="355" y="4" width="50" height="31" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$R{comprobante.cantidad}]]></expression>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="textField" uuid="6ce898db-c760-4269-821b-256fc05e2490" x="23" y="4" width="50" height="31" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$R{comprobante.codigo}]]></expression>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="textField" uuid="4aa32aca-f14f-41d4-abc3-c6b2df24ba9c" x="405" y="4" width="50" height="31" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$R{comprobante.valor_unitario}]]></expression>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="textField" uuid="f643361f-0610-4b95-a35f-624da2836619" x="505" y="4" width="50" height="31" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$R{comprobante.valor_venta}]]></expression>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+		<element kind="textField" uuid="c2059298-bae3-452f-987d-e951c93456aa" x="455" y="4" width="50" height="31" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[$R{comprobante.precio_unitario}]]></expression>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.5"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+	</summary>
+</jasperReport>

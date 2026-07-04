@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoMotivoNota" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="a828d426-d364-4b1f-868e-866bdd7ec841">
+	<property name="ireport.zoom" value="1.7715610000000017"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="motivoDocumento" class="java.lang.String"/>
+	<summary>
+		<band height="15" splitType="Immediate">
+			<rectangle>
+				<reportElement isPrintRepeatedValues="false" mode="Transparent" x="0" y="0" width="555" height="12" isRemoveLineWhenBlank="true" uuid="45604d6a-f720-4c4e-91a7-d3ffafae9252">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement isPrintRepeatedValues="false" x="3" y="1" width="65" height="11" isRemoveLineWhenBlank="true" uuid="7cf38a79-9f7a-47f2-ad1c-0f09aa812920">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.motivo_sustento} + ":"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" x="68" y="1" width="484" height="11" isRemoveLineWhenBlank="true" uuid="a4e19fed-fc06-4658-9435-68deda3ed091"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{motivoDocumento}.substring($P{motivoDocumento}.lastIndexOf("<br/>") + 5)]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

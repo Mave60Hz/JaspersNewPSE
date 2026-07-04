@@ -1,0 +1,79 @@
+soapenvEnvelope xmlnssoapenv=httpschemas.xmlsoap.orgsoapenvelope  xmlnsws=httppse.bizlinks.com
+    soapenvHeader
+    soapenvBody
+        wsinvoke
+         !--Optional--
+            command![CDATA[SignOnLineCmd declare-sunat=1 declare-direct-sunat=1 output=PDF,QR
+    parameter value=20478005017 name=idEmisor
+    parameter value=01 name=tipoDocumento
+    documento    
+    correoEmisor-correoEmisor
+    version2.0version
+    versionUBL2.1versionUBL
+    correoAdquiriente-correoAdquiriente
+    numeroDocumentoEmisor20478005017numeroDocumentoEmisor
+    tipoDocumentoEmisor6tipoDocumentoEmisor
+    tipoDocumento01tipoDocumento
+    razonSocialEmisorCONCESIONARIA VIAL DEL SOL S.A. - COVISOL S.A.razonSocialEmisor
+    serieNumeroF212-01936254serieNumero
+    fechaEmision2026-06-24T000000-0500fechaEmision
+    ubigeoEmisor140101ubigeoEmisor
+    direccionEmisorCAL.JUAN MANUEL ITURREGUI NRO. 484 (JUAN M ITURREGUI 484-488 ANTES PATAZCA)direccionEmisor
+    urbanizacionURB. CHICLAYOurbanizacion
+    provinciaEmisorCHICLAYOprovinciaEmisor
+    departamentoEmisorLAMBAYEQUEdepartamentoEmisor
+    distritoEmisorCHICLAYOdistritoEmisor
+    paisEmisorPEpaisEmisor
+    direccionAdquirientedireccionAdquiriente
+    numeroDocumentoAdquiriente20482066462numeroDocumentoAdquiriente
+    tipoDocumentoAdquiriente6tipoDocumentoAdquiriente
+    razonSocialAdquirienteINVERSIONES FABHIÑO´S S.A.C.razonSocialAdquiriente
+    paisAdquirientePEpaisAdquiriente
+    tipoMonedaPENtipoMoneda
+    totalValorVentaNetoOpGravadas42.88totalValorVentaNetoOpGravadas
+    tipoOperacion0101tipoOperacion
+    coTipoEmisionREcoTipoEmision
+    totalIgv7.72totalIgv
+    totalVenta50.60totalVenta
+    textoLeyenda_1Son CINCUENTA CON 60100 SOLEStextoLeyenda_1
+    codigoLeyenda_11000codigoLeyenda_1
+    codigoAuxiliar40_19011codigoAuxiliar40_1
+    textoAuxiliar40_118%textoAuxiliar40_1
+    codigoAuxiliar40_26435codigoAuxiliar40_2
+    textoAuxiliar40_2BFP757textoAuxiliar40_2
+    codigoAuxiliar40_36434codigoAuxiliar40_3
+    textoAuxiliar40_3DAVILA SANDOVAL, EVELYN ANALItextoAuxiliar40_3
+    codigoAuxiliar40_46433codigoAuxiliar40_4
+    textoAuxiliar40_4Km 724+872 Panamericana Norte, PacangatextoAuxiliar40_4
+    codigoAuxiliar40_56432codigoAuxiliar40_5
+    textoAuxiliar40_5Estación de peaje PacanguillatextoAuxiliar40_5
+    item
+        numeroOrdenItem1numeroOrdenItem
+        codigoProductoCAT05codigoProducto
+        descripcionPESADO 5 EJESdescripcion
+        cantidad1cantidad
+        unidadMedidaNIUunidadMedida
+        importeTotalSinImpuesto42.88importeTotalSinImpuesto
+        importeUnitarioSinImpuesto42.88importeUnitarioSinImpuesto
+        importeUnitarioConImpuesto50.60importeUnitarioConImpuesto
+        codigoImporteUnitarioConImpuesto01codigoImporteUnitarioConImpuesto
+        importeIgv7.72importeIgv
+        codigoRazonExoneracion10codigoRazonExoneracion
+        codigoProductoSUNAT95111602codigoProductoSUNAT
+        montoBaseIgv42.88montoBaseIgv
+        tasaIgv18.00tasaIgv
+        importeTotalImpuestos7.72importeTotalImpuestos
+    item
+    horaEmision1970-01-01T115805-0500horaEmision
+    codigoLocalAnexoEmisor0002codigoLocalAnexoEmisor
+    totalImpuestos7.72totalImpuestos
+    totalValorVenta42.88totalValorVenta
+    totalPrecioVenta50.60totalPrecioVenta
+    formaPagoNegociable0formaPagoNegociable
+    inHabilitado1inHabilitado
+documento
+SignOnLineCmd]]command
+      wsinvoke
+   soapenvBody
+soapenvEnvelope
+ 

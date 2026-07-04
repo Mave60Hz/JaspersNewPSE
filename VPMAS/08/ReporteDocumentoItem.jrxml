@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoItem" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="56f7bc8e-0b74-45f4-b04a-9751844789c3">
+	<property name="ireport.zoom" value="1.6528925619834718"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<field name="codigoProducto" class="java.lang.String"/>
+	<field name="descripcionProducto" class="java.lang.String"/>
+	<field name="codigoUnidadMedidaSunat" class="java.lang.String"/>
+	<field name="codigoUnidadMedidaComercial" class="java.lang.String"/>
+	<field name="cantidad" class="java.math.BigDecimal"/>
+	<field name="valorUnitario" class="java.math.BigDecimal"/>
+	<field name="precioUnitario" class="java.math.BigDecimal"/>
+	<field name="descuento" class="java.math.BigDecimal"/>
+	<field name="valorVenta" class="java.math.BigDecimal"/>
+	<field name="petraCodigo" class="java.lang.String"/>
+	<field name="petraIsc" class="java.lang.String"/>
+	<field name="impuestoIgv" class="java.math.BigDecimal"/>
+	<variable name="formatoCantidad" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<variable name="formatoValorUnitario" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<variable name="formatoPrecioUnitario" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00###########",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<variable name="formatoDescuento" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<variable name="formatoValorVenta" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<detail>
+		<band height="13" splitType="Prevent">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="29efd063-12ea-44c3-80a6-8f03ff4725ff" stretchType="RelativeToTallestObject" x="0" y="0" width="20" height="13" isPrintWhenDetailOverflows="true"/>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="8056e1ed-8e71-43bc-a4e6-61c2f7b1feb8" positionType="Float" stretchType="RelativeToTallestObject" x="127" y="0" width="179" height="13" isPrintWhenDetailOverflows="true"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font size="7" isBold="false"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcionProducto}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="023ed52a-e7f0-470d-95cd-5b99359ba982" stretchType="RelativeToTallestObject" x="495" y="0" width="60" height="13" isPrintWhenDetailOverflows="true"/>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font size="7"/>
+					<paragraph rightIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoValorVenta}.format($F{valorVenta}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="9e58768d-8c18-49ea-b8a0-88ccf72b2793" stretchType="RelativeToTallestObject" x="20" y="0" width="35" height="13"/>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigoProducto}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="09f6d9b6-1c03-4fea-b3d2-197741aed725" stretchType="RelativeToTallestObject" x="55" y="0" width="45" height="13" isPrintWhenDetailOverflows="true"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font size="7"/>
+					<paragraph rightIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoCantidad}.format($F{cantidad}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="b9b5f350-b4ca-445c-b49d-70e5a7a122ec" stretchType="RelativeToTallestObject" x="100" y="0" width="27" height="13" isPrintWhenDetailOverflows="true"/>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigoUnidadMedidaComercial} == null || $F{codigoUnidadMedidaComercial}.trim().equals("")?$F{codigoUnidadMedidaSunat}:$F{codigoUnidadMedidaComercial}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="706dc800-fde2-48e5-bde9-968ccd036b27" stretchType="RelativeToTallestObject" x="306" y="0" width="48" height="13" isPrintWhenDetailOverflows="true"/>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font size="7"/>
+					<paragraph rightIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoPrecioUnitario}.format($F{precioUnitario}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="0af5aae2-f5c1-4c97-9e90-68f20f79d6dd" stretchType="RelativeToTallestObject" x="354" y="0" width="53" height="13" isPrintWhenDetailOverflows="true"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font size="7"/>
+					<paragraph rightIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoValorUnitario}.format($F{valorUnitario}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="d4530c11-07f8-4da0-a6cf-b90f2cb5248f" stretchType="RelativeToTallestObject" x="407" y="0" width="43" height="13"/>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font size="7"/>
+					<paragraph rightIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{impuestoIgv}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="c4aa1140-341f-494e-8046-2e121b0c69e1" stretchType="RelativeToTallestObject" x="450" y="0" width="45" height="13"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font size="7"/>
+					<paragraph rightIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{petraIsc}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

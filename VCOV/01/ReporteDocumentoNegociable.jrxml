@@ -1,0 +1,85 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="ReporteDocumentoNegociable" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="57f38361-63b3-453d-a09b-5aeb7e25d9c0">
+	<property name="ireport.zoom" value="1.6500000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" forPrompting="false" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="negociable" class="java.util.List"/>
+	<background splitType="Stretch"/>
+	<columnHeader height="33">
+		<element kind="frame" uuid="97423f10-3dc6-4401-97f2-b7af912535ab" x="0" y="1" width="555" height="32" printRepeatedValues="false">
+			<element kind="textField" uuid="1a94b47d-871a-4445-aa56-ad33b7468a72" stretchType="ContainerHeight" x="278" y="12" width="53" height="20" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" removeLineWhenBlank="true" printWhenDetailOverflows="true" printRepeatedValues="false" pdfEmbedded="false" strikeThrough="false" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				<paragraph lineSpacing="Single"/>
+				<expression><![CDATA[$R{comprobante.moneda_cuotas}]]></expression>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="1a94b47d-871a-4445-aa56-ad33b7468a72" stretchType="ContainerHeight" x="331" y="12" width="69" height="20" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" removeLineWhenBlank="true" printWhenDetailOverflows="true" printRepeatedValues="false" pdfEmbedded="false" strikeThrough="false" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				<paragraph lineSpacing="Single"/>
+				<expression><![CDATA[$R{comprobante.monto_cuotas}]]></expression>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="1a94b47d-871a-4445-aa56-ad33b7468a72" stretchType="ContainerHeight" x="213" y="12" width="65" height="20" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" removeLineWhenBlank="true" printWhenDetailOverflows="true" printRepeatedValues="false" pdfEmbedded="false" strikeThrough="false" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				<paragraph lineSpacing="Single"/>
+				<expression><![CDATA[$R{comprobante.fecha_vencimiento_cuotas}]]></expression>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="1a94b47d-871a-4445-aa56-ad33b7468a72" stretchType="ContainerHeight" x="155" y="12" width="58" height="20" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" removeLineWhenBlank="true" printWhenDetailOverflows="true" printRepeatedValues="false" pdfEmbedded="false" strikeThrough="false" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				<paragraph lineSpacing="Single"/>
+				<expression><![CDATA[$R{comprobante.numero_cuotas}]]></expression>
+				<box>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="1a94b47d-871a-4445-aa56-ad33b7468a72" stretchType="ContainerHeight" x="3" y="0" width="96" height="13" markup="none" fontSize="7.0" pdfFontName="Helvetica-Bold" removeLineWhenBlank="true" printWhenDetailOverflows="true" printRepeatedValues="false" pdfEmbedded="false" strikeThrough="false" bold="true" vTextAlign="Middle">
+				<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				<paragraph lineSpacing="Single"/>
+				<expression><![CDATA[$R{comprobante.cuotas}]]></expression>
+			</element>
+			<box>
+				<topPen lineWidth="0.5"/>
+				<leftPen lineWidth="0.5"/>
+				<bottomPen lineWidth="0.0"/>
+				<rightPen lineWidth="0.5"/>
+			</box>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="22">
+			<element kind="frame" uuid="97423f10-3dc6-4401-97f2-b7af912535ab" x="0" y="0" width="555" height="18">
+				<element kind="subreport" uuid="22ed7078-847e-4e1d-8818-ecc804ccd703" x="155" y="0" width="246" height="12">
+					<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{negociable})]]></dataSourceExpression>
+					<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoNegociableDetalle.jasper"]]></expression>
+				</element>
+				<box>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+			</element>
+		</band>
+	</detail>
+</jasperReport>

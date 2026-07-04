@@ -1,0 +1,32 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="ReporteDocumentoPie" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="f5040223-5dee-4573-8130-1d5360c73f86">
+	<property name="ireport.zoom" value="1.771561000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="numeroResolucion" class="java.lang.String"/>
+	<parameter name="rutaCodigoBarras" class="java.lang.String"/>
+	<parameter name="codigoBarras_qr" class="java.lang.String"/>
+	<parameter name="qrImage" class="java.io.InputStream"/>
+	<summary height="82">
+		<element kind="textField" uuid="40ecc04d-ec2d-4087-acd6-434e78595c88" x="0" y="4" width="495" height="13" markup="styled" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" vTextAlign="Middle">
+			<expression><![CDATA[$P{numeroResolucion}==null?"<style isItalic=\"true\" pdfFontName=\"Helvetica-Oblique\">"+$R{comprobante.texto_representacion_nota_debito}+"</style>":"<style isItalic=\"true\" pdfFontName=\"Helvetica-Oblique\">"+$R{comprobante.texto_emisor_electronico}+"</style>"+$P{numeroResolucion}]]></expression>
+		</element>
+		<element kind="textField" uuid="7af74d03-87fd-4856-be16-60ef1a0887b8" x="0" y="69" width="464" height="13" markup="styled" fontSize="7.0" textAdjust="StretchHeight" blankWhenNull="true" printRepeatedValues="false" printWhenDetailOverflows="true" vTextAlign="Middle">
+			<printWhenExpression><![CDATA[$P{numeroResolucion}.isEmpty()?false:true]]></printWhenExpression>
+			<expression><![CDATA["<style isItalic=\"true\" pdfFontName=\"Helvetica-Oblique\">"+$R{comprobante.texto_representacion_nota_debito}+"</style>"]]></expression>
+		</element>
+		<element kind="textField" uuid="40ecc04d-ec2d-4087-acd6-434e78595c88" x="464" y="69" width="91" height="13" markup="styled" fontSize="7.0" pdfFontName="Helvetica-Oblique" italic="true" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Powered by Bizlinks"]]></expression>
+		</element>
+		<element kind="image" uuid="c1010a5c-3452-42e9-a5fe-a3a8ec7cc53e" x="495" y="4" width="60" height="65" hImageAlign="Left">
+			<expression><![CDATA[$P{qrImage}]]></expression>
+			<box bottomPadding="0">
+				<pen lineWidth="0.0"/>
+				<topPen lineWidth="0.0"/>
+				<leftPen lineWidth="0.0"/>
+				<bottomPen lineWidth="0.0"/>
+				<rightPen lineWidth="0.0"/>
+			</box>
+		</element>
+	</summary>
+</jasperReport>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoIdentificacion" pageWidth="174" pageHeight="802" columnWidth="174" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="0dd1f539-82bc-4d4b-a427-99e61d6b8810">
+	<property name="ireport.zoom" value="2.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="codigoTributarioEmisor" class="java.lang.String"/>
+	<parameter name="numeroDocumento" class="java.lang.String"/>
+	<parameter name="traduccionIngles" class="java.lang.String"/>
+	<detail>
+		<band height="72">
+			<subreport>
+				<reportElement uuid="52826bc3-43c0-4f3b-bf41-f7ab4ccc7ebc" x="0" y="0" width="174" height="72" isRemoveLineWhenBlank="true"/>
+				<subreportParameter name="numeroDocumento">
+					<subreportParameterExpression><![CDATA[$P{numeroDocumento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codigoTributarioEmisor">
+					<subreportParameterExpression><![CDATA[$P{codigoTributarioEmisor}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REPORT_RESOURCE_BUNDLE">
+					<subreportParameterExpression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoIdentificacion_Espanol.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="72">
+			<printWhenExpression><![CDATA[false]]></printWhenExpression>
+			<subreport>
+				<reportElement uuid="52826bc3-43c0-4f3b-bf41-f7ab4ccc7ebc" x="0" y="0" width="174" height="72" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[$P{traduccionIngles}.equals("en_US")?true:false]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="numeroDocumento">
+					<subreportParameterExpression><![CDATA[$P{numeroDocumento}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="codigoTributarioEmisor">
+					<subreportParameterExpression><![CDATA[$P{codigoTributarioEmisor}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="REPORT_RESOURCE_BUNDLE">
+					<subreportParameterExpression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoIdentificacion_Ingles.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

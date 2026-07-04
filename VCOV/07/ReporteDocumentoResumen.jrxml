@@ -1,0 +1,190 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="ReporteDocumentoResumen" language="java" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="ece0f3d0-56e3-4a44-a8e7-b2f0dc9cfe6e">
+	<property name="ireport.zoom" value="1.7715610000000022"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" forPrompting="false" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="montoTotalLetras" class="java.lang.String"/>
+	<parameter name="importes" class="java.util.Collection"/>
+	<parameter name="observacionSUNAT" class="java.lang.String"/>
+	<parameter name="porcentajePercepcion" class="java.math.BigDecimal"/>
+	<parameter name="montoPercepcion" class="java.math.BigDecimal"/>
+	<parameter name="baseImponiblePercepcion" class="java.math.BigDecimal"/>
+	<parameter name="totalPercepcion" class="java.math.BigDecimal"/>
+	<parameter name="porcentajeDetraccion" class="java.math.BigDecimal"/>
+	<parameter name="montoDetraccion" class="java.math.BigDecimal"/>
+	<parameter name="montoDetraccionReferencial" class="java.math.BigDecimal"/>
+	<parameter name="descripcionDetraccion" class="java.lang.String"/>
+	<parameter name="rucTransportista" class="java.lang.String"/>
+	<parameter name="razonSocialTransportista" class="java.lang.String"/>
+	<parameter name="numeroLicenciaConducir" class="java.lang.String"/>
+	<parameter name="numeroConstanciaVehiculo" class="java.lang.String"/>
+	<parameter name="placaVehiculo" class="java.lang.String"/>
+	<parameter name="marcaVehiculo" class="java.lang.String"/>
+	<parameter name="direccionPuntoPartida" class="java.lang.String"/>
+	<parameter name="direccionPuntoLlegada" class="java.lang.String"/>
+	<parameter name="camposAdicionales" class="java.util.Collection"/>
+	<parameter name="leyendas" class="java.util.Collection"/>
+	<parameter name="numeroResolucion" class="java.lang.String"/>
+	<parameter name="rutaCodigoBarras" class="java.lang.String"/>
+	<parameter name="traduccionIngles" class="java.lang.String"/>
+	<parameter name="porcentajeIGV" class="java.lang.String"/>
+	<parameter name="referenciasNota" class="java.lang.String"/>
+	<parameter name="motivoDocumento" class="java.lang.String"/>
+	<parameter name="totalAnticipo" class="java.math.BigDecimal"/>
+	<parameter name="codigoBarras_qr" class="java.lang.String"/>
+	<parameter name="negociable" class="java.util.List"/>
+	<parameter name="pagoNegociable" class="java.lang.String"/>
+	<parameter name="formaPagoNegociable" class="java.lang.Integer"/>
+	<parameter name="codigoTipoMoneda" class="java.lang.String"/>
+	<parameter name="qrImage" class="java.io.InputStream"/>
+	<parameter name="importeOpGravada" class="java.math.BigDecimal"/>
+	<parameter name="importeInafecto" class="java.math.BigDecimal"/>
+	<parameter name="importeExonerado" class="java.math.BigDecimal"/>
+	<parameter name="importeGratuito" class="java.math.BigDecimal"/>
+	<parameter name="importeIGV" class="java.lang.String"/>
+	<parameter name="total" class="java.math.BigDecimal"/>
+	<parameter name="tipoMoneda" class="java.lang.String"/>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<element kind="subreport" uuid="6468dfea-ef53-41e2-bec7-01eb837513fd" x="0" y="4" width="250" height="20" removeLineWhenBlank="true" printRepeatedValues="false">
+				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+				<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoMontoTotalLetras.jasper"]]></expression>
+				<parameter name="montoTotalLetras">
+					<expression><![CDATA[$P{montoTotalLetras}]]></expression>
+				</parameter>
+			</element>
+			<element kind="subreport" uuid="2608157d-46cb-4bb9-9972-71ef7408ed24" x="264" y="4" width="157" height="13" removeLineWhenBlank="true" printRepeatedValues="false">
+				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+				<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoImportes.jasper"]]></expression>
+				<parameter name="SUBREPORT_DIR">
+					<expression><![CDATA[$P{SUBREPORT_DIR}]]></expression>
+				</parameter>
+				<parameter name="importes">
+					<expression><![CDATA[$P{importes}]]></expression>
+				</parameter>
+				<parameter name="traduccionIngles">
+					<expression><![CDATA[$P{traduccionIngles}]]></expression>
+				</parameter>
+				<parameter name="porcentajeIGV">
+					<expression><![CDATA[$P{porcentajeIGV}]]></expression>
+				</parameter>
+				<parameter name="REPORT_RESOURCE_BUNDLE">
+					<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+				</parameter>
+				<parameter name="importeIGV">
+					<expression><![CDATA[$P{importeIGV}]]></expression>
+				</parameter>
+			</element>
+		</band>
+	</detail>
+	<summary height="64" splitType="Immediate">
+		<element kind="subreport" uuid="386c2ecf-ceed-4d6d-aa6f-fba3c060ef31" positionType="Float" x="0" y="16" width="555" height="8" removeLineWhenBlank="true" printRepeatedValues="false">
+			<printWhenExpression><![CDATA[!$P{observacionSUNAT}.isEmpty()?true:false]]></printWhenExpression>
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoObservacionSUNAT.jasper"]]></expression>
+			<parameter name="observacionSUNAT">
+				<expression><![CDATA[$P{observacionSUNAT}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+		</element>
+		<element kind="subreport" uuid="2fa32b98-7d07-44fe-b998-8194cd3aba2b" positionType="Float" x="0" y="32" width="555" height="8" removeLineWhenBlank="true" printRepeatedValues="false">
+			<printWhenExpression><![CDATA[$P{camposAdicionales}.size()>0?false:false]]></printWhenExpression>
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoInformacionAdicional.jasper"]]></expression>
+			<parameter name="SUBREPORT_DIR">
+				<expression><![CDATA[$P{SUBREPORT_DIR}]]></expression>
+			</parameter>
+			<parameter name="camposAdicionales">
+				<expression><![CDATA[$P{camposAdicionales}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+		</element>
+		<element kind="subreport" uuid="0aa82437-ea37-47d5-b4d9-f00038d86dc7" positionType="Float" x="0" y="40" width="555" height="8" removeLineWhenBlank="true" printRepeatedValues="false">
+			<printWhenExpression><![CDATA[$P{leyendas}.size()>0?true:false]]></printWhenExpression>
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoLeyenda.jasper"]]></expression>
+			<parameter name="SUBREPORT_DIR">
+				<expression><![CDATA[$P{SUBREPORT_DIR}]]></expression>
+			</parameter>
+			<parameter name="leyendas">
+				<expression><![CDATA[$P{leyendas}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+		</element>
+		<element kind="subreport" uuid="6e9d38e0-1132-4d1f-aa22-54736b4163df" positionType="Float" x="0" y="56" width="555" height="8">
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoPie.jasper"]]></expression>
+			<parameter name="numeroResolucion">
+				<expression><![CDATA[$P{numeroResolucion}]]></expression>
+			</parameter>
+			<parameter name="codigoBarras_qr">
+				<expression><![CDATA[$P{codigoBarras_qr}]]></expression>
+			</parameter>
+			<parameter name="rutaCodigoBarras">
+				<expression><![CDATA[$P{rutaCodigoBarras}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+			<parameter name="qrImage">
+				<expression><![CDATA[$P{qrImage}]]></expression>
+			</parameter>
+		</element>
+		<element kind="subreport" uuid="3f1ae637-4c2f-4c8a-871f-cff7902657b3" positionType="Float" x="0" y="48" width="555" height="8" removeLineWhenBlank="true" printRepeatedValues="false">
+			<printWhenExpression><![CDATA[!$P{referenciasNota}.isEmpty()?false:false]]></printWhenExpression>
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoReferencia.jasper"]]></expression>
+			<parameter name="referenciasNota">
+				<expression><![CDATA[$P{referenciasNota}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+		</element>
+		<element kind="subreport" uuid="386c2ecf-ceed-4d6d-aa6f-fba3c060ef31" positionType="Float" x="0" y="8" width="555" height="8" removeLineWhenBlank="true" printRepeatedValues="false">
+			<printWhenExpression><![CDATA[!$P{motivoDocumento}.isEmpty()?true:false]]></printWhenExpression>
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoMotivoNota.jasper"]]></expression>
+			<parameter name="motivoDocumento">
+				<expression><![CDATA[$P{motivoDocumento}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+		</element>
+		<element kind="subreport" uuid="2fa32b98-7d07-44fe-b998-8194cd3aba2b" positionType="Float" x="0" y="24" width="555" height="8" removeLineWhenBlank="true" printRepeatedValues="false">
+			<printWhenExpression><![CDATA[$P{totalAnticipo}.doubleValue()>0D?true:false]]></printWhenExpression>
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoAnticipo.jasper"]]></expression>
+			<parameter name="totalAnticipo">
+				<expression><![CDATA[$P{totalAnticipo}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+		</element>
+		<element kind="subreport" uuid="f246b4a9-7b33-41c2-8eda-abda5286abea" x="0" y="0" width="555" height="8" removeLineWhenBlank="true" printRepeatedValues="false">
+			<printWhenExpression><![CDATA[$P{formaPagoNegociable} == 1]]></printWhenExpression>
+			<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+			<expression><![CDATA[$P{SUBREPORT_DIR} + "ReporteDocumentoNegociable.jasper"]]></expression>
+			<parameter name="SUBREPORT_DIR">
+				<expression><![CDATA[$P{SUBREPORT_DIR}]]></expression>
+			</parameter>
+			<parameter name="REPORT_RESOURCE_BUNDLE">
+				<expression><![CDATA[$P{REPORT_RESOURCE_BUNDLE}]]></expression>
+			</parameter>
+			<parameter name="negociable">
+				<expression><![CDATA[$P{negociable}]]></expression>
+			</parameter>
+		</element>
+	</summary>
+</jasperReport>

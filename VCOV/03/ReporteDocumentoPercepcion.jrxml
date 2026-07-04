@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoPercepcion" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="1849b145-6d00-4d56-9fe0-b98ec6691e11">
+	<property name="ireport.zoom" value="1.7715610000000026"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="porcentajePercepcion" class="java.math.BigDecimal"/>
+	<parameter name="montoPercepcion" class="java.math.BigDecimal"/>
+	<parameter name="baseImponiblePercepcion" class="java.math.BigDecimal"/>
+	<parameter name="totalPercepcion" class="java.math.BigDecimal"/>
+	<parameter name="codigoTipoMoneda" class="java.lang.String"/>
+	<variable name="formatoProcentajePercepcion" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<summary>
+		<band height="35" splitType="Immediate">
+			<textField>
+				<reportElement uuid="03ba203a-1426-4e06-be3d-3120c7de7f4f" x="0" y="2" width="149" height="13"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.percepcion_venta}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement uuid="312c6e16-f11a-4f58-b24b-7d7914d8fd5c" isPrintRepeatedValues="false" mode="Transparent" x="0" y="15" width="555" height="17" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="62d3653c-1813-462a-86f9-1ec2a29caa1b" isPrintRepeatedValues="false" x="53" y="17" width="44" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement textAlignment="Justified">
+					<font size="7" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoProcentajePercepcion}.format( (($P{porcentajePercepcion}.compareTo(new java.math.BigDecimal("1")))==-1?
+ ($P{porcentajePercepcion}.multiply( new java.math.BigDecimal("100") ) )
+:$P{porcentajePercepcion}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="ea9b5a5c-d870-4d22-91ff-fa117b4d100c" isPrintRepeatedValues="false" x="3" y="17" width="50" height="13" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="none">
+					<font size="7" isStrikeThrough="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["% " + $R{comprobante.percepcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="bcefa501-f7aa-4bb1-88b3-ab6829749f1f" isPrintRepeatedValues="false" x="210" y="17" width="69" height="13" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="none">
+					<font size="7" isStrikeThrough="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.monto_percepcion}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="3c5334d3-9e1d-4564-a35a-1d43909b4535" isPrintRepeatedValues="false" x="279" y="17" width="51" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement textAlignment="Justified">
+					<font size="7" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US)).format($P{montoPercepcion}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="e61d6f84-287d-4652-90a3-fac8b4878d1c" x="97" y="17" width="56" height="13">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="none">
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.base_imponible}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="e6490ef5-4da5-4e52-b461-11ea0f260976" isPrintRepeatedValues="false" x="408" y="17" width="51" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement>
+					<font size="7" isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US)).format($P{totalPercepcion}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="c901ebe4-5fd3-4370-9eac-27e187e6412a" x="153" y="17" width="55" height="13"/>
+				<textElement verticalAlignment="Top">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US)).format($P{baseImponiblePercepcion}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="45b7bbbc-4e19-4d69-ac5b-b9bd8fccf684" isPrintRepeatedValues="false" x="354" y="17" width="54" height="13" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="none">
+					<font size="7" isStrikeThrough="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.total_factura}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="d2071ef4-06ec-4049-9953-44c7662b341f" x="507" y="17" width="23" height="13">
+					<printWhenExpression><![CDATA[!$P{codigoTipoMoneda}.equals("PEN")?true:false]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Sol]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="262ccf75-476a-4040-8fd7-4f38ed84d3cf" x="475" y="17" width="32" height="13">
+					<printWhenExpression><![CDATA[!$P{codigoTipoMoneda}.equals("PEN")?true:false]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Moneda :]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoDetraccion" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="079ed862-ac2e-4ec2-a615-80c874ded2f0">
+	<property name="ireport.zoom" value="1.7715610000000022"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="porcentajeDetraccion" class="java.math.BigDecimal"/>
+	<parameter name="montoDetraccion" class="java.math.BigDecimal"/>
+	<parameter name="montoDetraccionReferencial" class="java.math.BigDecimal"/>
+	<parameter name="descripcionDetraccion" class="java.lang.String"/>
+	<parameter name="codigoTipoMoneda" class="java.lang.String"/>
+	<parameter name="codigo_Detraccion" class="java.lang.String"/>
+	<parameter name="numeroCuentaBancoNacionDetraccion" class="java.lang.String"/>
+	<variable name="formatoPorcentajeDetraccion" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<variable name="formatoMontoDetraccion" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<variable name="formatoMontoDetraccionReferencial" class="java.text.DecimalFormat">
+		<variableExpression><![CDATA[new java.text.DecimalFormat("#,###,##0.00",new DecimalFormatSymbols(Locale.US))]]></variableExpression>
+	</variable>
+	<summary>
+		<band height="43" splitType="Immediate">
+			<textField>
+				<reportElement uuid="ba402f0a-7f05-4f18-aff3-607516daaf1a" stretchType="RelativeToBandHeight" isPrintRepeatedValues="false" x="0" y="0" width="120" height="11" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.detraccion}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement uuid="337254ff-a5f4-446d-b1a6-bb1ae7d04dd8" isPrintRepeatedValues="false" mode="Transparent" x="0" y="11" width="555" height="29" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement uuid="215d9bfd-1bfe-446d-bf5f-b2b89aa1a16d" isPrintRepeatedValues="false" x="3" y="15" width="50" height="13" isRemoveLineWhenBlank="true">
+					<printWhenExpression><![CDATA[true]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="none">
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["% " + $R{comprobante.porcentaje_detraccion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement uuid="0319eef6-6628-4e83-812a-0e04e89abc63" isPrintRepeatedValues="false" x="53" y="15" width="31" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement textAlignment="Justified">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoPorcentajeDetraccion}.format( (($P{porcentajeDetraccion}.compareTo(new java.math.BigDecimal("1")))==-1?
+ ($P{porcentajeDetraccion}.multiply( new java.math.BigDecimal("100") ) )
+:$P{porcentajeDetraccion}))]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="fea4cd88-e583-4f0b-b0cd-4875cd3e6992" isPrintRepeatedValues="false" x="99" y="15" width="69" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement markup="none">
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.monto_detraccion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement uuid="decd085d-6304-41b6-95b7-2177d85b947b" isPrintRepeatedValues="false" x="168" y="15" width="73" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement textAlignment="Justified">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{formatoMontoDetraccion}.format($P{montoDetraccion}.doubleValue())]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="fea4cd88-e583-4f0b-b0cd-4875cd3e6992" isPrintRepeatedValues="false" x="263" y="15" width="83" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement markup="none">
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.numero_cuenta_BN_detraccion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="0feba162-99d2-4855-a381-bf9d148b0f76" isPrintRepeatedValues="false" x="3" y="27" width="155" height="13" isRemoveLineWhenBlank="true"/>
+				<textElement markup="none">
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.bienes_sujetos_detraccion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="262ccf75-476a-4040-8fd7-4f38ed84d3cf" x="442" y="15" width="35" height="13"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font size="7" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Moneda :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d2071ef4-06ec-4049-9953-44c7662b341f" x="477" y="15" width="23" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Sol]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="8700292b-6be6-48e9-918a-99dc42b388de" x="158" y="27" width="385" height="13"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{codigo_Detraccion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="bcb54289-e3b7-44ed-abec-60089fdfb1ee" x="346" y="15" width="94" height="25"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{numeroCuentaBancoNacionDetraccion}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

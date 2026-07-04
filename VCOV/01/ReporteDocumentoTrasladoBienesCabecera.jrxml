@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ReporteDocumentoTrasladoBienesCabecera" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="84134015-a4bc-44b5-b5c6-38bea500bf8c">
+	<property name="ireport.zoom" value="1.8181818181818181"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="direccionPuntoPartida" class="java.lang.String"/>
+	<parameter name="direccionPuntoLlegada" class="java.lang.String"/>
+	<parameter name="modalidadTraslado" class="java.lang.String"/>
+	<parameter name="peso" class="java.lang.String"/>
+	<parameter name="motivoTraslado" class="java.lang.String"/>
+	<parameter name="fechaInicioTraslado" class="java.lang.String"/>
+	<field name="campo1" class="java.lang.String"/>
+	<field name="campo2" class="java.lang.String"/>
+	<field name="campo3" class="java.lang.String"/>
+	<field name="campo4" class="java.lang.String"/>
+	<summary>
+		<band height="52" splitType="Stretch">
+			<textField>
+				<reportElement uuid="d6181b72-812d-448f-b144-4fce24b6d4c5" x="3" y="0" width="70" height="13"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.punto_partida}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="b6a6abbc-8a29-4dcd-9c0a-c6e9c8bcb03d" x="73" y="0" width="479" height="13"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{direccionPuntoPartida}.isEmpty()?"-":$P{direccionPuntoPartida}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement uuid="057aa639-f2b7-4ac7-8171-b95df42fee50" x="73" y="13" width="479" height="13"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{direccionPuntoLlegada}.isEmpty()?"-":$P{direccionPuntoLlegada}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="9a80adb6-33b1-4d0e-8e0b-18b3c3c8f44c" x="3" y="13" width="70" height="13"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.punto_llegada}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="bd15a1ba-2e4b-4454-b9dc-9bad691e52ac" x="3" y="39" width="70" height="13"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.modalidad_transporte}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="83094997-246a-4701-b7ed-c5b626563a0a" x="73" y="39" width="199" height="13"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($P{modalidadTraslado}.equals("01")?"Transporte Público" :
+    ($P{modalidadTraslado}.equals("02")?"Transporte Privado" : "-")
+)]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="045deabd-86ae-40c9-9812-a0c440c23fa3" positionType="FixRelativeToBottom" x="353" y="39" width="199" height="13"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{peso}.isEmpty()?"-":$P{peso}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="144a3efb-316d-4eb9-b74f-69a67d497ea7" x="283" y="39" width="70" height="13"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.peso_bruto}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="bd15a1ba-2e4b-4454-b9dc-9bad691e52ac" x="3" y="26" width="70" height="13"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.motivo_traslado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="bd15a1ba-2e4b-4454-b9dc-9bad691e52ac" x="283" y="26" width="101" height="13"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="false" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{comprobante.fecha_inicio_traslado}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="29ebae7c-825a-4e71-8edc-374d3c1610d1" x="73" y="26" width="199" height="13"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(
+    $P{motivoTraslado}.equals("01")?"Venta" :
+    ($P{motivoTraslado}.equals("02")?"Compra" :
+    ($P{motivoTraslado}.equals("04")?"Traslado entre establecimientos de la misma empresa" :
+    ($P{motivoTraslado}.equals("08")?"Importación" :
+    ($P{motivoTraslado}.equals("09")?"Exportación" :
+    ($P{motivoTraslado}.equals("13")?"Otros" :
+    ($P{motivoTraslado}.equals("14")?"Venta sujeta a confirmación del comprador" :
+    ($P{motivoTraslado}.equals("18")?"Traslado emisor itinerante CP" :
+    ($P{motivoTraslado}.equals("19")?"Traslado a zona primaria" : "-"))))))))
+)]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="ee734f8f-195a-43c0-b837-4e7efe616961" x="384" y="26" width="168" height="13"/>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{fechaInicioTraslado}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
